@@ -138,7 +138,12 @@ function applyBroadcastMode(){
  $('ticker').style.background=$('tickerBg').value;
  $('ticker').style.display='block';
 }
-$('broadcastMode').addEventListener('change',applyBroadcastMode);
+$('broadcastMode').addEventListener('change',()=>{applyBroadcastMode();update();});
+$('broadcastMode').addEventListener('input',()=>{applyBroadcastMode();update();});
+// Keep the mode selector above the fixed preview layer and always clickable.
+$('broadcastMode').style.position='relative';
+$('broadcastMode').style.zIndex='2';
+$('broadcastMode').style.pointerEvents='auto';
 
 function update(){ $('pHeading').textContent=$('headingText').value;$('pHeading').style.fontSize=($('headingSize').value||34)+'px';$('pHeading').style.color=$('headingColor').value;$('pHeading').style.transform=`translate(${$('headingX').value}px,${$('headingY').value}px)`;$('stage').style.aspectRatio=`1920/${$('topAreaHeight').value||230}`;$('topAreaHeightValue').textContent=($('topAreaHeight').value||230)+' px';$('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pAddress').style.fontSize=($('addressFontSize').value||22)+'px';$('pPhone').style.fontSize=($('phoneFontSize').value||25)+'px';$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
 const baseVw=Number($('fontSize').value)/16;
