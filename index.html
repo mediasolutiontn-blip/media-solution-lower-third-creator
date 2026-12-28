@@ -91,6 +91,10 @@ body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!
  .wizard-tab{font-size:10px;padding:10px 3px;min-height:46px}
  #wpage3 #wTemplateFields,#wpage4 #tickerControls{grid-template-columns:1fr}
 }
+
+/* Template design model gallery */
+.design-gallery{margin-top:14px}.design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.design-card{padding:8px;border:1px solid #36558c;border-radius:10px;background:#101f43;color:#fff;text-align:left}.design-card.selected{border:2px solid #ffd34d;box-shadow:0 0 0 2px #ffd34d55}.design-card strong{display:block;font-size:12px;margin-top:8px}.design-sample{height:76px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;align-items:center;gap:2px;padding:7px;border:2px solid #e4bc43;border-radius:4px;overflow:hidden}.design-sample b{font-size:10px;color:#ffe36a}.design-sample small{font-size:7px;color:white}.design-sample i,.design-sample em{font-size:7px;font-style:normal;font-weight:bold;padding:4px;background:#b78500;color:#111}.design-sample em{background:#b20d20;color:#fff}.sample-purple{background:linear-gradient(110deg,#26004f,#650c91)}.sample-blue{background:linear-gradient(110deg,#06265e,#087bd4)}.sample-red{background:linear-gradient(110deg,#55000c,#d71930)}.sample-navy{background:linear-gradient(110deg,#07152e,#25456d)}.sample-green{background:linear-gradient(110deg,#063d32,#07865c)}.sample-black{background:linear-gradient(110deg,#080808,#38312a)}
+@media(max-width:900px){.design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.design-grid{grid-template-columns:1fr 1fr}.design-sample{height:60px}}
 </style></head>
 <body>
 <header><div class="brand">◆ MEDIA SOLUTION<span>CREATIVE BROADCAST TOOLS</span></div><h1>Lower Third Creator</h1></header>
@@ -174,9 +178,20 @@ body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!
   <p class="small">முதலில் தேவையான Broadcast Type-ஐ தேர்வு செய்யவும்.</p>
  </div>
  <div class="wizard-page hidden" id="wpage2">
-  <h2>Button 2 – Select Content</h2>
+  <h2>Button 2 – Select Design / Content</h2>
   <div class="row"><button class="btn" id="wTemplate">TEMPLATE</button><button class="btn" id="wImage">IMAGE</button></div>
-  <p class="small">Template தேர்வு செய்தால் விவரங்கள் மற்றும் Logo. Image தேர்வு செய்தால் ஒரே Image மட்டும்.</p>
+  <div id="wDesignGallery" class="design-gallery hidden">
+   <p class="small">உனக்குப் பிடித்த Lower Third Design Model-ஐ தேர்வு செய். அடுத்ததாக Content விவரங்களை உள்ளிடலாம்.</p>
+   <div class="design-grid">
+    <button class="design-card selected" data-design="purple"><span class="design-sample sample-purple"><b>COMPANY NAME</b><small>Tagline / Description</small><i>ADDRESS</i><em>PHONE</em></span><strong>01 · Gold Purple</strong></button>
+    <button class="design-card" data-design="blue"><span class="design-sample sample-blue"><b>COMPANY NAME</b><small>Tagline / Description</small><i>ADDRESS</i><em>PHONE</em></span><strong>02 · Royal Blue</strong></button>
+    <button class="design-card" data-design="red"><span class="design-sample sample-red"><b>BREAKING NEWS</b><small>Company / Tagline</small><i>ADDRESS</i><em>PHONE</em></span><strong>03 · Breaking Red</strong></button>
+    <button class="design-card" data-design="navy"><span class="design-sample sample-navy"><b>COMPANY NAME</b><small>Premium Broadcast</small><i>ADDRESS</i><em>PHONE</em></span><strong>04 · Navy Gold</strong></button>
+    <button class="design-card" data-design="green"><span class="design-sample sample-green"><b>COMPANY NAME</b><small>Tagline / Description</small><i>ADDRESS</i><em>PHONE</em></span><strong>05 · Emerald</strong></button>
+    <button class="design-card" data-design="black"><span class="design-sample sample-black"><b>COMPANY NAME</b><small>Tagline / Description</small><i>ADDRESS</i><em>PHONE</em></span><strong>06 · Black Gold</strong></button>
+   </div>
+  </div>
+  <p class="small" id="wDesignHint">Template தேர்வு செய்து Design Model ஒன்றைத் தேர்வு செய்யவும்.</p>
  </div>
  <div class="wizard-page hidden" id="wpage3">
   <h2>Button 3 – Content Details</h2>
@@ -526,14 +541,31 @@ update();applyBroadcastMode();
   if(type==="flash"){page(4);$w("wStatus").textContent="FLASH NEWS – Ticker மட்டும்."; }
   else page(2);
  }
+ let selectedDesign="purple";
  function content(type){
   wcontent=type;$w("wTemplateFields").classList.toggle("hidden",type!=="template");
   $w("wImageFields").classList.toggle("hidden",type!=="image");
   $w("wTemplate").classList.toggle("gold",type==="template");$w("wImage").classList.toggle("gold",type==="image");
+  $w("wDesignGallery").classList.toggle("hidden",type!=="template");
+  $w("wDesignHint").textContent=type==="template"?"Design Model ஒன்றைத் தேர்வு செய்து Next அழுத்தவும்.":"Image தேர்வு செய்து Height அமைக்கவும்.";
   document.body.classList.toggle("w-image",type==="image");
-  if(type==="image"){ $w("mediaWidth").value=1920;$w("mediaHeight").value=$w("wImageHeight").value; }
-  page(3);
+  if(type==="image"){ $w("mediaWidth").value=1920;$w("mediaHeight").value=$w("wImageHeight").value; page(3); }
+  else { page(2); }
  }
+ const designColors={
+  purple:{panel:"#4b087a",text:"#ffdb27",template:"Gold / Purple / Red"},
+  blue:{panel:"#073c85",text:"#ffe36a",template:"Blue / Gold"},
+  red:{panel:"#9d0719",text:"#ffffff",template:"Red Breaking"},
+  navy:{panel:"#102b55",text:"#f5d36a",template:"Corporate Navy"},
+  green:{panel:"#08745b",text:"#ffe36a",template:"Gold / Purple / Red"},
+  black:{panel:"#24201b",text:"#f5d36a",template:"Corporate Navy"}
+ };
+ document.querySelectorAll("[data-design]").forEach(card=>card.addEventListener("click",()=>{
+  selectedDesign=card.dataset.design;
+  document.querySelectorAll("[data-design]").forEach(x=>x.classList.toggle("selected",x===card));
+  const d=designColors[selectedDesign];$w("panelColor").value=d.panel;$w("textColor").value=d.text;$w("template").value=d.template;
+  update();$w("wDesignHint").textContent=card.querySelector("strong").textContent+" தேர்வு செய்யப்பட்டது. Next அழுத்தி Content உள்ளிடவும்.";
+ }));
  [["wCompany","company"],["wTagline","tagline"],["wAddress","address"],["wPhone","phone"]].forEach(([a,b])=>{
   $w(a).addEventListener("input",()=>{$w(b).value=$w(a).value;$w(b).dispatchEvent(new Event("input",{bubbles:true}));});
  });
@@ -556,7 +588,7 @@ update();applyBroadcastMode();
  $w("wScrolling").onclick=()=>mode("scrolling");$w("wFlash").onclick=()=>mode("flash");
  $w("wTemplate").onclick=()=>content("template");$w("wImage").onclick=()=>content("image");
  $w("wPrev").onclick=()=>{if(wstep===4)page(wtype==="flash"?1:3);else page(Math.max(1,wstep-1));};
- $w("wNext").onclick=()=>{if(wstep===1){if(wtype==="scrolling")page(2);else page(4);}else if(wstep===2)page(3);else if(wstep===3)page(4);else page(4);};
+ $w("wNext").onclick=()=>{if(wstep===1){if(wtype==="scrolling")page(2);else page(4);}else if(wstep===2){if(wcontent==="template"&&!selectedDesign){alert("முதலில் ஒரு Design Model தேர்வு செய்யவும்.");return;}page(3);}else if(wstep===3)page(4);else page(4);};
  tabs.forEach((b,i)=>b.onclick=()=>{const n=i+1;if(wtype==="flash"&&n!==1&&n!==4)return;if(n===2&&wtype!=="scrolling")return;if(n===3&&wtype!=="scrolling")return;if(n===3&&wcontent==="image")$w("wImageFields").classList.remove("hidden");page(n);});
  // Make ticker panel usable in the fourth step; ticker-only mode always lands here.
  $w("broadcastMode").value="scrolling";
