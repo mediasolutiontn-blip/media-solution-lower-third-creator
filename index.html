@@ -335,14 +335,14 @@ $('exportMp4').onclick = async () => {
     const travel=(elapsed/speedSeconds)*travelW;
     const leftLimit=leftOn?availableLeft+24:24;
     const rightLimit=W-(rightOn?availableRight:12)-10;
-    // Begin with the complete ticker phrase off-canvas on the right.
-    // Move it left continuously so export never begins halfway through the sentence.
-    let x=rightLimit-(travel%travelW);
-    while(x+textW>leftLimit){
-      ctx.font=font;ctx.fillStyle=tickerColor;ctx.textBaseline='middle';ctx.textAlign='left';
-      ctx.fillText(tickerText,x,lowerH+tickerH/2);
-      x-=travelW;
-    }
+    // Draw the current phrase and the following phrase only.
+    // Never draw a previous copy: long text may be wider than the whole ticker,
+    // and a previous copy would expose its middle at the very first frame.
+    const x=rightLimit-(travel%travelW);
+    ctx.font=font;ctx.fillStyle=tickerColor;ctx.textBaseline='middle';ctx.textAlign='left';
+    if(x<rightLimit && x+textW>leftLimit) ctx.fillText(tickerText,x,lowerH+tickerH/2);
+    const nextX=x+travelW;
+    if(nextX<rightLimit && nextX+textW>leftLimit) ctx.fillText(tickerText,nextX,lowerH+tickerH/2);
     ctx.restore();
     const drawBadge=(x,w)=>{
       if(!w)return;
