@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEDIA SOLUTION – LOWER THIRD CREATOR</title>
+<style>
+:root{--bg:#050b20;--panel:#0b1738;--line:#29477f;--blue:#087cff;--gold:#ffc928;--purple:#4d0b83;--red:#c9192d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14245a,#050918 65%);color:#f5f7ff;font:14px Arial,sans-serif}
+header{padding:18px 24px;border-bottom:2px solid #244d9c;background:#07122e;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;color:#ffd044;letter-spacing:1px}.brand span{display:block;color:#dce5ff;font-size:12px;letter-spacing:4px}
+h1{margin:0;font-size:clamp(20px,3vw,34px);font-style:italic;text-transform:uppercase;text-shadow:0 2px 5px #000}
+.steps{display:flex;gap:8px;padding:14px 18px;overflow:auto;background:#08112a}
+.step{flex:1;min-width:120px;padding:12px 10px;border:1px solid #176bdb;border-radius:12px;background:linear-gradient(#0757c5,#09265f);font-weight:bold;text-align:center;cursor:pointer}
+.step.active{outline:2px solid #53a8ff;background:linear-gradient(#087dff,#073e9b)}.step.done{border-color:#e2b72b}
+main{display:grid;grid-template-columns:205px minmax(280px,390px) minmax(420px,1fr);gap:14px;padding:14px}
+.panel{background:linear-gradient(145deg,#101f48,#07132e);border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:0 8px 25px #0006}
+nav button{display:block;width:100%;padding:14px 10px;margin:0 0 7px;text-align:left;background:#0a1c43;border:1px solid #203d70;color:white;border-radius:8px;font-weight:bold;cursor:pointer}
+h2{font-size:17px;margin:0 0 14px;color:#fff}label{display:block;color:#cbd8f5;margin:10px 0 5px;font-weight:bold}
+input,select,textarea{width:100%;padding:10px;border-radius:7px;border:1px solid #6b83b9;background:#18294e;color:white;font-size:14px}
+textarea{min-height:65px;resize:vertical}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+button{cursor:pointer}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;color:white;background:linear-gradient(#147fff,#0749ad)}.btn.gold{background:linear-gradient(#ffdf48,#b87500);color:#181000}.btn.green{background:linear-gradient(#22d84e,#078525)}.btn.purple{background:linear-gradient(#a32aff,#5300a8)}
+.preview-wrap{background:#20232c;border:1px solid #64708b;border-radius:8px;padding:4px 12px;overflow:visible;min-height:0;display:flex;align-items:center;margin:0}
+.checker{background-color:#aaa;background-image:linear-gradient(45deg,#777 25%,transparent 25%),linear-gradient(-45deg,#777 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#777 75%),linear-gradient(-45deg,transparent 75%,#777 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+.stage{width:100%;aspect-ratio:1920/230;min-height:0;display:flex;align-items:stretch;position:relative;overflow:visible;flex-shrink:0}
+.lower{width:100%;height:100%;min-height:0;display:flex;align-items:stretch;border:3px solid var(--gold);border-radius:0 22px 22px 0;background:linear-gradient(110deg,#24004e,#4b087a 62%,#1b0039);box-shadow:0 2px 14px #000;overflow:visible;min-width:0}
+.media{width:14%;min-width:10%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#e8a900,#5b2600);font-size:clamp(10px,2vw,25px);font-weight:900;color:#fff;text-shadow:1px 2px 3px #000;flex-shrink:0}
+.copy{flex:1;text-align:center;padding:0 1%;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:visible}.company{font-size:clamp(12px,2.6vw,42px);font-weight:1000;color:#ffdb27;text-shadow:2px 3px 2px #000;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}.tagline{font-size:clamp(8px,1.4vw,22px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom{height:100%;min-width:17%;max-width:28%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#ffe14b,#c88b00);color:#160f00;font-weight:900;font-size:clamp(9px,1.35vw,22px);padding:0 2%;white-space:normal;overflow:visible;text-align:center;overflow-wrap:anywhere}
+.phone{background:linear-gradient(#ed3030,#940000);color:white;padding:0 2%;min-width:16%;max-width:24%;height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.55vw,25px);font-weight:900;white-space:normal;text-align:center;overflow-wrap:anywhere}.drag-text{cursor:move;user-select:none;touch-action:none;position:relative}.drag-text.selected{outline:2px dashed #55d7ff;outline-offset:3px;z-index:5}.drag-help{font-size:12px;color:#8fe7ff;margin:0 0 4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:#aebfe6;line-height:1.5}.hidden{display:none}.ticker{height:72px;position:relative;overflow:hidden;display:block;background:#15102a;border-top:2px solid var(--gold);color:#fff;white-space:nowrap;padding:0;font-weight:bold;margin-top:0;contain:layout paint}.ticker span{position:absolute;left:0;top:0;height:100%;display:inline-flex;align-items:center;width:max-content;white-space:nowrap;padding-left:100%;animation:scroll 15s linear infinite;will-change:transform}.ticker-badge{position:absolute;z-index:3;top:50%;transform:translateY(-50%);height:calc(100% - 8px);min-width:116px;padding:0 18px;display:flex;align-items:center;justify-content:center;background:#e00020;color:#fff;font-size:24px;font-weight:900;letter-spacing:1px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);border-radius:5px;box-shadow:0 2px 8px #0008}.ticker-badge-left{left:5px}.ticker-badge-right{right:5px}@keyframes scroll{to{transform:translateX(-100%)}}
+@media(max-width:1050px){main{grid-template-columns:180px 1fr}.preview-panel{grid-column:1/-1}}@media(max-width:650px){main{display:block}main>.panel{margin-bottom:12px}.steps{padding:10px}.step{min-width:105px}}
+/* Full-width lower-third preview dock pinned to the bottom edge of the app window */
+.preview-panel{
+ position:fixed;left:0;right:0;bottom:0;width:100%;max-width:none;
+ z-index:1000;margin:0;border-radius:12px 12px 0 0;
+ padding:8px 14px 10px;background:linear-gradient(180deg,#101f48f5,#050b20f8);
+ box-shadow:0 -8px 28px #0009;
+}
+.preview-panel .preview-wrap{width:100%;padding:3px 8px;display:block;overflow:hidden}
+.preview-panel .stage{width:100%;min-height:0;aspect-ratio:1920/230;margin:0}
+.preview-panel .ticker{width:100%;margin:0;display:block;position:relative;flex:none}.preview-panel .actions{margin-top:6px}
+main{padding-bottom:260px}
+@media(max-width:650px){main{padding-bottom:300px}.preview-panel{padding:6px}.preview-panel .actions{gap:5px}.preview-panel .actions .btn{padding:8px;font-size:11px}}
+
+</style></head>
+<body>
+<header><div class="brand">◆ MEDIA SOLUTION<span>CREATIVE BROADCAST TOOLS</span></div><h1>Lower Third Creator</h1></header>
+<div class="steps" id="steps">
+ <button class="step active">1 · Select Option</button><button class="step">2 · Select Template</button><button class="step">3 · Select Theme</button><button class="step">4 · Editing</button><button class="step">5 · Live Preview</button><button class="step">6 · Download</button>
+</div>
+<main>
+<nav class="panel">
+<h2>Creator Menu</h2>
+<button data-tab="lower">▰ Lower Third</button><button data-tab="ticker">T Scrolling Ticker</button><button data-tab="media">▣ Image / Video</button><button data-tab="templates">▤ Templates</button><button data-tab="settings">⚙ Settings</button>
+<p class="small">Music option removed as agreed.</p>
+</nav>
+<section class="panel" id="editor">
+<h2 id="editorTitle">Select Broadcast Option</h2>
+<div style="padding:10px;border:1px solid #3d5c91;border-radius:9px;background:#09132d;margin-bottom:12px">
+<label>FIRST – SELECT OPTION</label>
+<select id="broadcastMode"><option value="flash">1. FLASH NEWS</option><option value="scrolling" selected>2. SCROLLING</option></select>
+<p class="small">Flash News: Ticker மட்டும். Scrolling: Lower Third + Ticker.</p>
+</div>
+<div id="lowerControls">
+<label>Company Name</label><input id="company" value="JAI SAKTHI BATTERIES">
+<label>Tagline / Description</label><input id="tagline" value="Inverter | UPS | Solar Battery">
+<label>Address</label><input id="address" value="Ranipet, Tamil Nadu">
+<label>Phone Number</label><input id="phone" value="739 7039 447">
+<div class="row"><div><label>Company Name Colour</label><input type="color" id="textColor" value="#ffdb27"></div><div><label>Panel Colour</label><input type="color" id="panelColor" value="#4b087a"></div></div>
+<div class="row"><div><label>Company Name Font Size</label><input type="range" id="fontSize" min="12" max="100" value="42"></div><div><label>Text Align</label><select id="align"><option>center</option><option>left</option><option>right</option></select></div></div>
+<div class="row"><div><label>Company Name Font Weight</label><select id="companyWeight"><option value="400">Regular</option><option value="700">Bold</option><option value="900" selected>Extra Bold</option></select></div><div><label>Company Name Style</label><select id="companyStyle"><option value="normal">Normal</option><option value="italic">Italic</option></select></div></div>
+<div class="row"><div><label>Text Position X</label><input type="range" id="textX" min="-500" max="500" value="0"><div class="small">Left ↔ Right</div></div><div><label>Text Position Y</label><input type="range" id="textY" min="-60" max="60" value="0"><div class="small">Up ↕ Down</div></div></div>
+<div style="margin-top:14px;padding:10px;border:1px solid #3d5c91;border-radius:9px;background:#09132d">
+<strong style="color:#ffd34d">TAGLINE / DESCRIPTION – தனி Controls</strong>
+<label>Tagline Font Size</label><input type="range" id="tagFontSize" min="8" max="40" value="18">
+<div class="row"><div><label>Tagline Colour</label><input type="color" id="tagColor" value="#ffffff"></div><div><label>Tagline Font</label><select id="tagWeight"><option value="700">Bold</option><option value="400">Regular</option><option value="900">Extra Bold</option></select></div></div>
+<div class="row"><div><label>Tagline Position X</label><input type="range" id="tagX" min="-500" max="500" value="0"></div><div><label>Tagline Position Y</label><input type="range" id="tagY" min="-60" max="60" value="0"></div></div>
+<label>Tagline Alignment</label><select id="tagAlign"><option>center</option><option>left</option><option>right</option></select>
+</div>
+<div class="row"><div><label>Address Position X</label><input type="range" id="addressX" min="-300" max="300" value="0"></div><div><label>Phone Position X</label><input type="range" id="phoneX" min="-300" max="300" value="0"></div></div>
+<div class="row"><div><label>Stroke / Outline</label><select id="stroke"><option value="2">On</option><option value="0">Off</option></select></div><div><label>Shadow</label><select id="shadow"><option>On</option><option>Off</option></select></div></div>
+</div>
+<div id="tickerControls" class="hidden">
+<label>Ticker Text</label><textarea id="tickerText">MEDIA SOLUTION | LIVE STREAMING | VIDEO EDITING | DIGITAL SERVICES</textarea>
+<div class="row"><div><label>Ticker Text Colour</label><input type="color" id="tickerColor" value="#ffffff"></div><div><label>Ticker Background</label><input type="color" id="tickerBg" value="#17102b"></div></div>
+<div class="row"><div><label>Start / End Box Text</label><input id="tickerBadgeText" value="தேவை"></div><div><label>Box Colour</label><input type="color" id="tickerBadgeBg" value="#e00020"></div></div>
+<div><label>Start / End Box Font Colour</label><input type="color" id="tickerBadgeColor" value="#ffffff"></div>
+<div class="row"><div><label><input type="checkbox" id="showTickerStart" checked> Show Start Box</label></div><div><label><input type="checkbox" id="showTickerEnd" checked> Show End Box</label></div></div>
+<label>Ticker Text Size</label><input type="range" id="tickerFontSize" min="12" max="64" value="24"><div class="small">12px – 64px</div>
+<div class="row"><div><label>Ticker Font Weight</label><select id="tickerWeight"><option value="400">Regular</option><option value="700" selected>Bold</option><option value="900">Extra Bold</option></select></div><div><label>Ticker Text Style</label><select id="tickerStyle"><option value="normal">Normal</option><option value="italic">Italic</option></select></div></div>
+<div class="row"><div><label>Speed (1–5)</label><input type="range" id="speed" min="1" max="5" value="3"></div><div><label>Height</label><input type="range" id="tickerHeight" min="24" max="180" value="72"></div></div>
+<label>Direction</label><select id="direction"><option>Left</option><option>Right</option></select>
+</div>
+<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*,video/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select></div>
+<div id="templateControls" class="hidden"><label>Template</label><select id="template"><option>Gold / Purple / Red</option><option>Blue / Gold</option><option>Red Breaking</option><option>Corporate Navy</option></select></div>
+<div id="settingsControls" class="hidden"><p class="small">Canvas: 1920 × 230 px · Transparent checkerboard preview · No music.</p><button class="btn" id="save">Save Project Settings</button><button class="btn" id="load">Load Saved Settings</button></div>
+<div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
+</section>
+<section class="panel preview-panel">
+<p class="drag-help">✥ TEXT POSITION: Preview-ல் எந்த text-ஐ வேண்டுமானாலும் click செய்து drag பண்ணி இடம் மாற்றலாம்.</p>
+<div class="preview-wrap checker"><div class="stage" id="stage"><div class="lower" id="lower"><div class="media" id="media">LOGO</div><div class="copy"><div class="company drag-text" id="pCompany" data-layer="company">JAI SAKTHI BATTERIES</div><div class="tagline drag-text" id="pTagline" data-layer="tagline">Inverter | UPS | Solar Battery</div></div><div class="bottom drag-text" id="pAddress" data-layer="address">◆ Ranipet, Tamil Nadu</div><div class="phone drag-text" id="pPhone" data-layer="phone">☎ 739 7039 447</div></div></div>
+<div class="ticker" id="ticker"><div class="ticker-badge ticker-badge-left" id="pTickerBadgeLeft">தேவை</div><span id="pTicker">MEDIA SOLUTION | LIVE STREAMING | VIDEO EDITING | DIGITAL SERVICES</span><div class="ticker-badge ticker-badge-right" id="pTickerBadgeRight">தேவை</div></div>
+</div>
+<h2 style="margin:4px 0 4px">◉ Live Preview · 1920 × 230</h2>
+<div class="actions"><button class="btn purple" id="fullscreen">⛶ Fullscreen Preview</button><button class="btn" id="preview">Live Preview</button><button class="btn gold" id="saveProject">Save Project</button><button class="btn green" id="download">Download SVG</button><button class="btn purple" id="exportMp4">Export MP4 Video</button></div>
+<p class="small">Export MP4 records the animated broadcast preview. MP4 availability depends on browser codec support.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), fields=['company','tagline','address','phone'];
+function applyBroadcastMode(){
+ const flash=$('broadcastMode').value==='flash';
+ $('stage').style.display=flash?'none':'flex';
+ $('ticker').style.height=flash?'55px':$('tickerHeight').value+'px';
+ $('ticker').style.minHeight=flash?'55px':'0';
+ $('ticker').style.borderTop=flash?'0':'2px solid var(--gold)';
+ $('ticker').style.marginTop='0';
+ $('ticker').style.borderRadius=flash?'8px':'0';
+ $('ticker').style.background=$('tickerBg').value;
+ $('ticker').style.display='block';
+}
+$('broadcastMode').addEventListener('change',applyBroadcastMode);
+
+function update(){ $('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
+const baseVw=Number($('fontSize').value)/16;
+const fitVw=Math.min(baseVw, Math.max(0.9, 54/nameLen));
+$('pCompany').style.fontSize=`clamp(10px,${fitVw}vw,64px)`;$('lower').style.background=`linear-gradient(110deg,#24004e,${$('panelColor').value},#1b0039)`;$('pCompany').style.textAlign=$('align').value;
+$('pTagline').style.fontSize=`${$('tagFontSize').value}px`;
+$('pTagline').style.color=$('tagColor').value;
+$('pTagline').style.fontWeight=$('tagWeight').value;
+$('pTagline').style.textAlign=$('tagAlign').value;
+if(!layerPositions.pTagline){$('pTagline').style.transform=`translate(${$('tagX').value}px,${$('tagY').value}px)`;}
+$('pCompany').style.webkitTextStroke=$('stroke').value+'px #21102d';$('pCompany').style.textShadow=$('shadow').value==='On'?'2px 3px 2px #000':'none';$('pTicker').textContent=$('tickerText').value;$('pTickerBadgeLeft').textContent=$('tickerBadgeText').value;$('pTickerBadgeRight').textContent=$('tickerBadgeText').value;$('pTickerBadgeLeft').style.background=$('tickerBadgeBg').value;$('pTickerBadgeRight').style.background=$('tickerBadgeBg').value;$('pTickerBadgeLeft').style.color=$('tickerBadgeColor').value;$('pTickerBadgeRight').style.color=$('tickerBadgeColor').value;$('pTickerBadgeLeft').style.display=$('showTickerStart').checked?'flex':'none';$('pTickerBadgeRight').style.display=$('showTickerEnd').checked?'flex':'none';$('pTicker').style.color=$('tickerColor').value;$('pTicker').style.fontSize=$('tickerFontSize').value+'px';$('pTicker').style.fontWeight=$('tickerWeight').value;$('pTicker').style.fontStyle=$('tickerStyle').value;$('ticker').style.background=$('tickerBg').value;$('ticker').style.height=$('broadcastMode').value==='flash'?'55px':$('tickerHeight').value+'px';$('ticker').style.animationDuration='';$('pTicker').style.animation=`scroll ${36-($('speed').value*5)}s linear infinite`;$('pTicker').style.animationDirection=$('direction').value==='Right'?'reverse':'normal'}
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',update));
+['tagX','tagY'].forEach(id=>$(id).addEventListener('input',()=>{delete layerPositions.pTagline;update()}));
+let current=0;const steps=[...document.querySelectorAll('.step')];function go(n){current=Math.max(0,Math.min(5,n));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});$('editorTitle').textContent=['Select Option','Select Template','Select Theme','Editing','Live Preview','Download'][current];}
+steps.forEach((s,i)=>s.onclick=()=>go(i));$('next').onclick=()=>go(current+1);$('back').onclick=()=>go(current-1);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;['lower','ticker','media','templates','settings'].forEach(x=>$(x+'Controls').classList.toggle('hidden',x!==t));$('editorTitle').textContent=b.textContent.trim()+' Editing'});
+$('template').onchange=e=>{let v=e.target.value;$('panelColor').value=v==='Blue / Gold'?'#073c85':v==='Red Breaking'?'#9d0719':v==='Corporate Navy'?'#102b55':'#4b087a';update()};
+$('asset').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){$('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='cover';$('media').textContent=''}else{$('media').textContent='VIDEO';}};
+$('position').onchange=e=>$('lower').style.flexDirection=e.target.value==='Right'?'row-reverse':'row';
+$('fullscreen').onclick=()=>{let el=$('preview').parentElement.parentElement;el.requestFullscreen?.()};
+$('preview').onclick=update;
+function save(){let data={};document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type!=='file')data[e.id]=e.value});localStorage.setItem('msLowerThird',JSON.stringify(data));alert('Project settings saved in this browser.')}
+$('save').onclick=save;$('saveProject').onclick=save;$('load').onclick=()=>{let d=JSON.parse(localStorage.getItem('msLowerThird')||'{}');Object.entries(d).forEach(([k,v])=>{if($(k))$(k).value=v});update();alert('Saved settings loaded.')};
+$('download').onclick=()=>{let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="230"><foreignObject width="1920" height="230"><div xmlns="http://www.w3.org/1999/xhtml" style="width:1920px;height:230px">${$('lower').outerHTML}</div></foreignObject></svg>`;let blob=new Blob([svg],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='media-solution-lower-third.svg';a.click();URL.revokeObjectURL(a.href)};
+
+// MP4 video export: render the current lower-third/ticker design to a 1920px canvas,
+// animate the ticker, then record the canvas stream with a browser-supported MP4 codec.
+$('exportMp4').onclick = async () => {
+  const btn = $('exportMp4');
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    alert('இந்த browser-ல் video recording support இல்லை. Latest Google Chrome / Edge பயன்படுத்தவும்.');
+    return;
+  }
+  const mp4Types = ['video/mp4;codecs=h264','video/mp4'];
+  const mimeType = mp4Types.find(t => MediaRecorder.isTypeSupported(t));
+  if (!mimeType) {
+    alert('இந்த Chrome / Browser-ல் MP4 codec support இல்லை. MP4 export செய்ய H.264 MP4 support உள்ள browser தேவை. இப்போது தவறான extension-ல் file தரமாட்டேன்.');
+    return;
+  }
+
+  const flash = $('broadcastMode').value === 'flash';
+  const tickerH = flash ? 55 : Math.max(24, Number($('tickerHeight').value) || 72);
+  const W = 1920, lowerH = flash ? 0 : 230, H = lowerH + tickerH;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const tickerText = $('tickerText').value || '';
+  const badgeText = $('tickerBadgeText').value || '';
+  const speed = Number($('speed').value) || 3;
+  const duration = Math.max(5, Math.min(60, Number(prompt('MP4 வீடியோ நீளம் (விநாடிகள்)?', '15')) || 15));
+  const leftOn = $('showTickerStart').checked, rightOn = $('showTickerEnd').checked;
+  const leftBadgeW = leftOn ? Math.max(116, ctx.measureText(badgeText).width + 52) : 0;
+  const rightBadgeW = rightOn ? Math.max(116, ctx.measureText(badgeText).width + 52) : 0;
+  const tickerFont = Number($('tickerFontSize').value) || 24;
+  const tickerWeight = $('tickerWeight').value || '700';
+  const badgeFont = Math.max(20, Math.min(54, tickerFont + 5));
+  const tickerColor = $('tickerColor').value, tickerBg = $('tickerBg').value;
+  const badgeBg = $('tickerBadgeBg').value, badgeColor = $('tickerBadgeColor').value;
+  const company = $('company').value, tagline = $('tagline').value;
+  const address = '◆ ' + $('address').value, phone = '☎ ' + $('phone').value;
+  const companyColor = $('textColor').value, panelColor = $('panelColor').value;
+  const tagColor = $('tagColor').value, tagSize = Number($('tagFontSize').value) || 22;
+  const nameSize = Math.min(Number($('fontSize').value) || 42, 64);
+  const mediaText = $('media').textContent.trim();
+  const speedSeconds = 36 - speed * 5;
+  const textWidth = (txt, font) => { ctx.font = font; return ctx.measureText(txt).width; };
+  const drawFit = (txt, x, y, maxW, size, weight, color, align='center') => {
+    let fs=size; ctx.font=`${weight} ${fs}px Arial, sans-serif`;
+    while(ctx.measureText(txt).width>maxW && fs>12){fs-=1;ctx.font=`${weight} ${fs}px Arial, sans-serif`;}
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(txt,x,y,maxW);
+  };
+  const startedAt = performance.now();
+  let recorder, chunks=[];
+  const stream = canvas.captureStream(30);
+  try {
+    recorder = new MediaRecorder(stream, {mimeType, videoBitsPerSecond: 8000000});
+  } catch(e) {
+    alert('MP4 recorder தொடங்க முடியவில்லை: ' + e.message);
+    stream.getTracks().forEach(t=>t.stop()); return;
+  }
+  recorder.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+  recorder.onerror = () => { btn.disabled=false; btn.textContent='Export MP4 Video'; alert('Video export-ல் பிழை ஏற்பட்டது.'); };
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, {type:mimeType});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='media-solution-lower-third.mp4';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    stream.getTracks().forEach(t=>t.stop());
+    btn.disabled=false;btn.textContent='Export MP4 Video';
+    alert('MP4 Export முடிந்தது!');
+  };
+  function frame(now) {
+    const elapsed=(now-startedAt)/1000;
+    ctx.clearRect(0,0,W,H);
+    if (!flash) {
+      const grad=ctx.createLinearGradient(0,0,W,0);
+      grad.addColorStop(0,'#24004e');grad.addColorStop(.62,panelColor);grad.addColorStop(1,'#1b0039');
+      ctx.fillStyle=grad;ctx.fillRect(0,0,W,lowerH);
+      ctx.strokeStyle='#d8ad36';ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,lowerH-4);
+      const mediaW=270, addrW=360, phoneW=310;
+      const mg=ctx.createLinearGradient(0,0,mediaW,lowerH);mg.addColorStop(0,'#e8a900');mg.addColorStop(1,'#5b2600');
+      ctx.fillStyle=mg;ctx.fillRect(0,0,mediaW,lowerH);
+      drawFit(mediaText || 'LOGO',mediaW/2,lowerH/2,mediaW-24,34,'900','#ffffff');
+      const copyStart=mediaW, copyEnd=W-addrW-phoneW;
+      drawFit(company,(copyStart+copyEnd)/2,82,copyEnd-copyStart-30,nameSize,'900',companyColor);
+      drawFit(tagline,(copyStart+copyEnd)/2,151,copyEnd-copyStart-35,tagSize,'700',tagColor);
+      const ag=ctx.createLinearGradient(copyEnd,0,W- phoneW,0);ag.addColorStop(0,'#ffe14b');ag.addColorStop(1,'#c88b00');
+      ctx.fillStyle=ag;ctx.fillRect(copyEnd,0,addrW,lowerH);
+      drawFit(address,copyEnd+addrW/2,lowerH/2,addrW-30,24,'900','#160f00');
+      const pg=ctx.createLinearGradient(0,0,0,lowerH);pg.addColorStop(0,'#ed3030');pg.addColorStop(1,'#940000');
+      ctx.fillStyle=pg;ctx.fillRect(W-phoneW,0,phoneW,lowerH);
+      drawFit(phone,W-phoneW/2,lowerH/2,phoneW-30,26,'900','#ffffff');
+    }
+    ctx.fillStyle=tickerBg;ctx.fillRect(0,lowerH,W,tickerH);
+    if (!flash) {ctx.fillStyle='#d8ad36';ctx.fillRect(0,lowerH, W,3);}
+    ctx.save();ctx.beginPath();ctx.rect(0,lowerH,W,tickerH);ctx.clip();
+    const font=`${tickerWeight} ${tickerFont}px Arial, sans-serif`;
+    const textW=textWidth(tickerText,font);
+    const gap=100;
+    const availableLeft=leftOn?Math.max(130,leftBadgeW):12;
+    const availableRight=rightOn?Math.max(130,rightBadgeW):12;
+    const travelW=textW+gap;
+    const travel=(elapsed/speedSeconds)*travelW;
+    const startX=leftOn?availableLeft+24:24;
+    let x=startX-(travel%(travelW));
+    while(x<W-availableRight-10){
+      ctx.font=font;ctx.fillStyle=tickerColor;ctx.textBaseline='middle';ctx.textAlign='left';
+      ctx.fillText(tickerText,x,lowerH+tickerH/2);
+      x+=travelW;
+    }
+    ctx.restore();
+    const drawBadge=(x,w)=>{
+      if(!w)return;
+      ctx.fillStyle=badgeBg;ctx.fillRect(x,lowerH+4,w,tickerH-8);
+      ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.strokeRect(x+1,lowerH+5,w-2,tickerH-10);
+      drawFit(badgeText,x+w/2,lowerH+tickerH/2,w-18,badgeFont,'900',badgeColor);
+    };
+    drawBadge(5,leftOn?Math.max(116,leftBadgeW):0);
+    drawBadge(W-(rightOn?Math.max(116,rightBadgeW):0)-5,rightOn?Math.max(116,rightBadgeW):0);
+    if(elapsed>=duration){recorder.stop();return;}
+    requestAnimationFrame(frame);
+  }
+  btn.disabled=true;btn.textContent='Recording MP4…';
+  recorder.start(250);
+  requestAnimationFrame(frame);
+};
+
+
+// Direct on-preview text selection and drag positioning.
+let activeLayer = null, dragStart = null;
+const layerPositions = {};
+document.querySelectorAll('.drag-text').forEach(el => {
+  el.addEventListener('pointerdown', ev => {
+    ev.preventDefault();
+    document.querySelectorAll('.drag-text').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    activeLayer = el;
+    const current = layerPositions[el.id] || {x:0,y:0};
+    dragStart = {px:ev.clientX, py:ev.clientY, x:current.x, y:current.y};
+    el.setPointerCapture(ev.pointerId);
+  });
+  el.addEventListener('pointermove', ev => {
+    if (activeLayer !== el || !dragStart) return;
+    const x = dragStart.x + ev.clientX - dragStart.px;
+    const y = dragStart.y + ev.clientY - dragStart.py;
+    layerPositions[el.id] = {x,y};
+    el.style.transform = `translate(${x}px,${y}px)`;
+  });
+  const stop = () => { if(activeLayer===el){activeLayer=null;dragStart=null;} };
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointercancel', stop);
+});
+document.addEventListener('keydown', ev => {
+  if(ev.key==='Escape') document.querySelectorAll('.drag-text').forEach(x=>x.classList.remove('selected'));
+});
+update();applyBroadcastMode();
+</script></body></html>
