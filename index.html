@@ -24,7 +24,8 @@ button{cursor:pointer}.btn{border:0;border-radius:9px;padding:12px 16px;font-wei
 .stage{width:100%;aspect-ratio:1920/230;min-height:0;display:flex;align-items:stretch;position:relative;overflow:visible;flex-shrink:0}
 .lower{width:100%;height:100%;min-height:0;display:flex;align-items:stretch;border:3px solid var(--gold);border-radius:0 22px 22px 0;background:linear-gradient(110deg,#24004e,#4b087a 62%,#1b0039);box-shadow:0 2px 14px #000;overflow:visible;min-width:0}
 .media{width:14%;min-width:10%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#e8a900,#5b2600);font-size:clamp(10px,2vw,25px);font-weight:900;color:#fff;text-shadow:1px 2px 3px #000;flex-shrink:0}
-.copy{flex:1;text-align:center;padding:0 1%;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:visible}.company{font-size:clamp(12px,2.6vw,42px);font-weight:1000;color:#ffdb27;text-shadow:2px 3px 2px #000;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}.tagline{font-size:clamp(8px,1.4vw,22px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{flex:1;text-align:center;padding:0 1%;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:visible}.heading{font-size:clamp(10px,2vw,34px);font-weight:900;color:#fff;white-space:nowrap;text-shadow:2px 2px 3px #000;}
+.company{font-size:clamp(12px,2.6vw,42px);font-weight:1000;color:#ffdb27;text-shadow:2px 3px 2px #000;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}.tagline{font-size:clamp(8px,1.4vw,22px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottom{height:100%;min-width:17%;max-width:28%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#ffe14b,#c88b00);color:#160f00;font-weight:900;font-size:clamp(9px,1.35vw,22px);padding:0 2%;white-space:normal;overflow:visible;text-align:center;overflow-wrap:anywhere}
 .phone{background:linear-gradient(#ed3030,#940000);color:white;padding:0 2%;min-width:16%;max-width:24%;height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.55vw,25px);font-weight:900;white-space:normal;text-align:center;overflow-wrap:anywhere}.drag-text{cursor:move;user-select:none;touch-action:none;position:relative}.drag-text.selected{outline:2px dashed #55d7ff;outline-offset:3px;z-index:5}.drag-help{font-size:12px;color:#8fe7ff;margin:0 0 4px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.size-number{width:100%;max-width:110px;margin-top:5px}.paste-btn{padding:3px 9px;margin-left:8px;border:1px solid #65baff;border-radius:5px;background:#123b70;color:#fff;font-size:12px;cursor:pointer}.paste-btn:hover{background:#1760a8}
@@ -62,12 +63,21 @@ main{padding-bottom:260px}
 <select id="broadcastMode"><option value="flash">1. FLASH NEWS</option><option value="scrolling" selected>2. SCROLLING</option></select>
 <p class="small">Flash News: Ticker மட்டும். Scrolling: Lower Third + Ticker.</p>
 </div>
+<div class="section-switch" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px">
+<button type="button" class="btn" data-edit-section="text">1. TEXT</button>
+<button type="button" class="btn" data-edit-section="image">2. IMAGE</button>
+<button type="button" class="btn" data-edit-section="video">3. VIDEO</button>
+</div>
+<div class="section-note small" id="sectionNote">TEXT – Heading மற்றும் மற்ற எழுத்துக்களை இங்கே அமைக்கலாம்.</div>
 <div id="lowerControls">
+<label>Heading Text <button type="button" class="paste-btn" data-paste="headingText">Paste</button></label><input id="headingText" value="BREAKING NEWS">
+<div class="row"><div><label>Heading Font Size (px)</label><input type="number" id="headingSize" min="8" max="100" value="34"></div><div><label>Heading Colour</label><input type="color" id="headingColor" value="#ffffff"></div></div>
+<div class="row"><div><label>Heading Position X</label><input type="range" id="headingX" min="-500" max="500" value="0"></div><div><label>Heading Position Y</label><input type="range" id="headingY" min="-100" max="100" value="-25"></div></div>
 <label>Company Name <button type="button" class="paste-btn" data-paste="company">Paste</button></label><input id="company" value="JAI SAKTHI BATTERIES">
 <label>Tagline / Description <button type="button" class="paste-btn" data-paste="tagline">Paste</button></label><input id="tagline" value="Inverter | UPS | Solar Battery">
 <label>Address <button type="button" class="paste-btn" data-paste="address">Paste</button></label><input id="address" value="Ranipet, Tamil Nadu">
 <label>Phone Number <button type="button" class="paste-btn" data-paste="phone">Paste</button></label><input id="phone" value="739 7039 447">
-<div class="row"><div><label>Company Name Colour</label><input type="color" id="textColor" value="#ffdb27"></div><div><label>Panel Colour</label><input type="color" id="panelColor" value="#4b087a"></div></div>
+<div class="row"><div><label>Top Area Height (px)</label><input type="range" id="topAreaHeight" min="80" max="420" value="230"><span class="small" id="topAreaHeightValue">230 px</span></div><div><label>Company Name Colour</label><input type="color" id="textColor" value="#ffdb27"></div><div><label>Panel Colour</label><input type="color" id="panelColor" value="#4b087a"></div></div>
 <div class="row"><div><label>Company Name Font Size</label><input type="range" id="fontSize" min="12" max="100" value="42"><input type="number" id="fontSizeNum" min="12" max="100" value="42" class="size-number"></div><div><label>Text Align</label><select id="align"><option>center</option><option>left</option><option>right</option></select></div></div>
 <div class="row"><div><label>Company Name Font Weight</label><select id="companyWeight"><option value="400">Regular</option><option value="700">Bold</option><option value="900" selected>Extra Bold</option></select></div><div><label>Company Name Style</label><select id="companyStyle"><option value="normal">Normal</option><option value="italic">Italic</option></select></div></div>
 <div class="row"><div><label>Text Position X</label><input type="range" id="textX" min="-500" max="500" value="0"><div class="small">Left ↔ Right</div></div><div><label>Text Position Y</label><input type="range" id="textY" min="-60" max="60" value="0"><div class="small">Up ↕ Down</div></div></div>
@@ -93,14 +103,21 @@ main{padding-bottom:260px}
 <div class="row"><div><label>Speed (1–5)</label><input type="range" id="speed" min="1" max="5" value="3"></div><div><label>Height</label><input type="range" id="tickerHeight" min="24" max="180" value="72"></div></div>
 <label>Direction</label><select id="direction"><option>Left</option><option>Right</option></select>
 </div>
-<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*,video/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select><div class="row"><div><label>Image Width (px)</label><input type="number" id="mediaWidth" min="60" max="700" value="270"></div><div><label>Image Height (px)</label><input type="number" id="mediaHeight" min="40" max="230" value="210"></div></div><p class="small">Image size-ஐ இங்கே Number மூலம் மாற்றலாம்.</p></div>
+<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select><div class="row"><div><label>Image Width (px)</label><input type="number" id="mediaWidth" min="60" max="700" value="270"></div><div><label>Image Height (px)</label><input type="number" id="mediaHeight" min="40" max="420" value="210"></div></div><p class="small">Image size-ஐ இங்கே Number மூலம் மாற்றலாம்.</p></div>
+<div id="videoControls" class="hidden">
+<label>Upload Video</label><input type="file" id="videoAsset" accept="video/*">
+<p class="small">Video preview is local to this browser. MP4 export compatibility depends on the browser.</p>
+<div class="row"><div><label>Video Width (px)</label><input type="number" id="videoWidth" min="60" max="1200" value="480"></div><div><label>Video Height (px)</label><input type="number" id="videoHeight" min="40" max="420" value="180"></div></div>
+<div class="row"><div><label>Video Position X</label><input type="range" id="videoX" min="-900" max="900" value="0"></div><div><label>Video Position Y</label><input type="range" id="videoY" min="-200" max="200" value="0"></div></div>
+<label><input type="checkbox" id="videoVisible" checked> Show Video in Preview</label>
+</div>
 <div id="templateControls" class="hidden"><label>Template</label><select id="template"><option>Gold / Purple / Red</option><option>Blue / Gold</option><option>Red Breaking</option><option>Corporate Navy</option></select></div>
 <div id="settingsControls" class="hidden"><p class="small">Canvas: 1920 × 230 px · Transparent checkerboard preview · No music.</p><button class="btn" id="save">Save Project Settings</button><button class="btn" id="load">Load Saved Settings</button></div>
 <div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
 </section>
 <section class="panel preview-panel">
 <p class="drag-help">✥ TEXT POSITION: Preview-ல் எந்த text-ஐ வேண்டுமானாலும் click செய்து drag பண்ணி இடம் மாற்றலாம்.</p>
-<div class="preview-wrap checker"><div class="stage" id="stage"><div class="lower" id="lower"><div class="media" id="media">LOGO</div><div class="copy"><div class="company drag-text" id="pCompany" data-layer="company">JAI SAKTHI BATTERIES</div><div class="tagline drag-text" id="pTagline" data-layer="tagline">Inverter | UPS | Solar Battery</div></div><div class="bottom drag-text" id="pAddress" data-layer="address">◆ Ranipet, Tamil Nadu</div><div class="phone drag-text" id="pPhone" data-layer="phone">☎ 739 7039 447</div></div></div>
+<div class="preview-wrap checker"><div class="stage" id="stage"><div class="lower" id="lower"><div class="media" id="media">LOGO</div><video id="pVideo" muted autoplay loop playsinline style="display:none;position:absolute;z-index:5;object-fit:cover;pointer-events:none"></video><div class="copy"><div class="heading drag-text" id="pHeading" data-layer="heading">BREAKING NEWS</div><div class="company drag-text" id="pCompany" data-layer="company">JAI SAKTHI BATTERIES</div><div class="tagline drag-text" id="pTagline" data-layer="tagline">Inverter | UPS | Solar Battery</div></div><div class="bottom drag-text" id="pAddress" data-layer="address">◆ Ranipet, Tamil Nadu</div><div class="phone drag-text" id="pPhone" data-layer="phone">☎ 739 7039 447</div></div></div>
 <div class="ticker" id="ticker"><div class="ticker-badge ticker-badge-left" id="pTickerBadgeLeft">தேவை</div><span id="pTicker">MEDIA SOLUTION | LIVE STREAMING | VIDEO EDITING | DIGITAL SERVICES</span><div class="ticker-badge ticker-badge-right" id="pTickerBadgeRight">தேவை</div></div>
 </div>
 <h2 style="margin:4px 0 4px">◉ Live Preview · 1920 × 230</h2>
@@ -123,7 +140,7 @@ function applyBroadcastMode(){
 }
 $('broadcastMode').addEventListener('change',applyBroadcastMode);
 
-function update(){ $('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pAddress').style.fontSize=($('addressFontSize').value||22)+'px';$('pPhone').style.fontSize=($('phoneFontSize').value||25)+'px';$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
+function update(){ $('pHeading').textContent=$('headingText').value;$('pHeading').style.fontSize=($('headingSize').value||34)+'px';$('pHeading').style.color=$('headingColor').value;$('pHeading').style.transform=`translate(${$('headingX').value}px,${$('headingY').value}px)`;$('stage').style.aspectRatio=`1920/${$('topAreaHeight').value||230}`;$('topAreaHeightValue').textContent=($('topAreaHeight').value||230)+' px';$('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pAddress').style.fontSize=($('addressFontSize').value||22)+'px';$('pPhone').style.fontSize=($('phoneFontSize').value||25)+'px';$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
 const baseVw=Number($('fontSize').value)/16;
 const fitVw=Math.min(baseVw, Math.max(0.9, 54/nameLen));
 $('pCompany').style.fontSize=`clamp(10px,${fitVw}vw,64px)`;$('lower').style.background=`linear-gradient(110deg,#24004e,${$('panelColor').value},#1b0039)`;$('pCompany').style.textAlign=$('align').value;
@@ -133,7 +150,7 @@ $('pTagline').style.fontWeight=$('tagWeight').value;
 $('pTagline').style.textAlign=$('tagAlign').value;
 if(!layerPositions.pTagline){$('pTagline').style.transform=`translate(${$('tagX').value}px,${$('tagY').value}px)`;}
 $('pCompany').style.webkitTextStroke=$('stroke').value+'px #21102d';$('pCompany').style.textShadow=$('shadow').value==='On'?'2px 3px 2px #000':'none';$('pTicker').textContent=$('tickerText').value;$('pTickerBadgeLeft').textContent=$('tickerBadgeText').value;$('pTickerBadgeRight').textContent=$('tickerBadgeText').value;$('pTickerBadgeLeft').style.background=$('tickerBadgeBg').value;$('pTickerBadgeRight').style.background=$('tickerBadgeBg').value;$('pTickerBadgeLeft').style.color=$('tickerBadgeColor').value;$('pTickerBadgeRight').style.color=$('tickerBadgeColor').value;$('pTickerBadgeLeft').style.display=$('showTickerStart').checked?'flex':'none';$('pTickerBadgeRight').style.display=$('showTickerEnd').checked?'flex':'none';$('pTicker').style.color=$('tickerColor').value;$('pTicker').style.fontSize=$('tickerFontSize').value+'px';$('pTicker').style.fontWeight=$('tickerWeight').value;$('pTicker').style.fontStyle=$('tickerStyle').value;$('ticker').style.background=$('tickerBg').value;$('ticker').style.height=$('broadcastMode').value==='flash'?'55px':$('tickerHeight').value+'px';$('ticker').style.animationDuration='';$('pTicker').style.animation=`scroll ${36-($('speed').value*5)}s linear infinite`;$('pTicker').style.animationDirection=$('direction').value==='Right'?'reverse':'normal'}
-document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',update));
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{update();if($('pVideo'))updateVideoDimensions();}));
 // Numeric size fields mirror their sliders for precise manual entry.
 [['fontSize','fontSizeNum'],['tagFontSize','tagFontSizeNum'],['tickerFontSize','tickerFontSizeNum']].forEach(([rangeId,numId])=>{
  const range=$(rangeId), num=$(numId);
@@ -142,7 +159,7 @@ document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListen
 });
 function updateMediaDimensions(){
  const w=Math.max(60,Math.min(700,Number($('mediaWidth').value)||270));
- const h=Math.max(40,Math.min(230,Number($('mediaHeight').value)||210));
+ const h=Math.max(40,Math.min(Number($('topAreaHeight').value)||230,Number($('mediaHeight').value)||210));
  $('media').style.flex=`0 0 ${w}px`;
  $('media').style.width=w+'px';
  $('media').style.minWidth=w+'px';
@@ -151,6 +168,34 @@ function updateMediaDimensions(){
 }
 ['mediaWidth','mediaHeight'].forEach(id=>$(id).addEventListener('input',updateMediaDimensions));
 updateMediaDimensions();
+function showEditSection(section){
+ const text=section==='text', image=section==='image', video=section==='video';
+ $('lowerControls').classList.toggle('hidden',!text);
+ $('tickerControls').classList.toggle('hidden',!text);
+ $('mediaControls').classList.toggle('hidden',!image);
+ $('videoControls').classList.toggle('hidden',!video);
+ $('sectionNote').textContent=text?'TEXT – Heading, company name, tagline, address, phone மற்றும் ticker text controls.':image?'IMAGE – தனியாக image upload செய்து width / height மாற்றலாம்.':'VIDEO – Video upload செய்து width / height / position மாற்றலாம்.';
+ document.querySelectorAll('[data-edit-section]').forEach(b=>b.classList.toggle('gold',b.dataset.editSection===section));
+}
+document.querySelectorAll('[data-edit-section]').forEach(b=>b.addEventListener('click',()=>showEditSection(b.dataset.editSection)));
+showEditSection('text');
+
+$('videoAsset').addEventListener('change',e=>{
+ const f=e.target.files?.[0]; if(!f)return;
+ const url=URL.createObjectURL(f); $('media').style.backgroundImage=''; $('media').textContent='LOGO'; $('pVideo').src=url; $('pVideo').style.display='block'; $('pVideo').load(); $('pVideo').play().catch(()=>{});
+ $('pVideo').onloadedmetadata=()=>updateVideoDimensions();
+ updateVideoDimensions();
+});
+function updateVideoDimensions(){
+ const w=Math.max(60,Math.min(1200,Number($('videoWidth').value)||480));
+ const h=Math.max(40,Math.min(420,Number($('videoHeight').value)||180));
+ $('pVideo').style.width=w+'px';$('pVideo').style.height=h+'px';
+ $('pVideo').style.left=`calc(50% - ${w/2}px + ${Number($('videoX').value)||0}px)`;
+ $('pVideo').style.top=`calc(50% - ${h/2}px + ${Number($('videoY').value)||0}px)`;
+ $('pVideo').style.display=$('videoVisible').checked?'block':'none';
+}
+['videoWidth','videoHeight','videoX','videoY','videoVisible'].forEach(id=>$(id).addEventListener('input',updateVideoDimensions));
+
 document.querySelectorAll('[data-paste]').forEach(btn=>btn.addEventListener('click',async()=>{
  const target=$(btn.dataset.paste);
  try{
@@ -165,7 +210,7 @@ let current=0;const steps=[...document.querySelectorAll('.step')];function go(n)
 steps.forEach((s,i)=>s.onclick=()=>go(i));$('next').onclick=()=>go(current+1);$('back').onclick=()=>go(current-1);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;['lower','ticker','media','templates','settings'].forEach(x=>$(x+'Controls').classList.toggle('hidden',x!==t));$('editorTitle').textContent=b.textContent.trim()+' Editing'});
 $('template').onchange=e=>{let v=e.target.value;$('panelColor').value=v==='Blue / Gold'?'#073c85':v==='Red Breaking'?'#9d0719':v==='Corporate Navy'?'#102b55':'#4b087a';update()};
-$('asset').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){$('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='cover';$('media').textContent=''}else{$('media').textContent='VIDEO';}};
+$('asset').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){$('pVideo').style.display='none';$('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='cover';$('media').textContent=''}};
 $('position').onchange=e=>$('lower').style.flexDirection=e.target.value==='Right'?'row-reverse':'row';
 $('fullscreen').onclick=()=>{let el=$('preview').parentElement.parentElement;el.requestFullscreen?.()};
 $('preview').onclick=update;
