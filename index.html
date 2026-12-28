@@ -46,11 +46,51 @@ main{padding-bottom:260px}
 
 
 /* Four-button guided creator workflow */
-nav.panel{display:none!important} main{grid-template-columns:minmax(320px,520px) minmax(420px,1fr)!important}
-#editorTitle{display:none} #editor>div:not(#wizardUI):not(.actions){display:none!important} #editor>.actions{display:none!important}
-#editor{min-width:0}.wizard-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}.wizard-tab{padding:12px 5px;font-size:12px}.wizard-tab.active{outline:2px solid #ffd34d;background:linear-gradient(#ffdf48,#b87500);color:#171000}.wizard-page{padding:14px;border:1px solid #36558c;border-radius:10px;background:#091630;min-height:230px}.wizard-page h2{color:#ffd34d}.wizard-page .row{margin:12px 0}.wizard-page .row button{min-height:54px}.wizard-page label{margin-top:13px}.wizard-page input[type=file]{padding:12px}.wizard-page input[type=range]{padding:0}.wizard-page #tickerControls{display:block!important}.wizard-page .actions{display:flex!important}.wizard-page.hidden{display:none!important}
-body.w-image #pCompany,body.w-image #pTagline,body.w-image #pAddress,body.w-image #pPhone,body.w-image #pHeading{display:none!important}body.w-image #lower{border-radius:0}body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!important;height:100%!important;background-size:100% 100%!important}
-@media(max-width:900px){main{display:block!important}main>.panel{margin-bottom:12px}.wizard-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav.panel{display:none!important}
+main{display:block!important;padding:12px 14px 280px!important}
+main>#editor{width:100%;max-width:none;min-width:0;margin:0 0 14px}
+main>.preview-panel{position:fixed!important;left:0;right:0;bottom:0;width:100%;z-index:1000}
+#editorTitle{display:none}
+#editor>div:not(#wizardUI):not(.actions){display:none!important}
+#editor>.actions{display:none!important}
+#editor{min-width:0}
+.wizard-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;width:100%}
+.wizard-tab{padding:15px 8px;font-size:14px;min-height:52px}
+.wizard-tab.active{outline:2px solid #ffd34d;background:linear-gradient(#ffdf48,#b87500);color:#171000}
+.wizard-page{padding:16px;border:1px solid #36558c;border-radius:10px;background:#091630;min-height:210px;width:100%}
+.wizard-page h2{color:#ffd34d}
+.wizard-page .row{margin:12px 0}
+.wizard-page .row button{min-height:54px}
+.wizard-page label{margin-top:13px}
+.wizard-page input[type=file]{padding:12px}
+.wizard-page input[type=range]{padding:0}
+.wizard-page #tickerControls{display:block!important}
+.wizard-page .actions{display:flex!important}
+.wizard-page.hidden{display:none!important}
+#wpage3 #wTemplateFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:end}
+#wpage3 #wTemplateFields label{margin-top:10px}
+#wpage3 #wTemplateFields input{width:100%}
+#wpage3 #wImageFields{max-width:100%}
+#wpage4 #tickerControls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-items:end}
+#wpage4 #tickerControls>label,#wpage4 #tickerControls>textarea{grid-column:1/-1}
+#wpage4 #tickerControls .row{margin:0}
+#wpage4 #tickerControls label{margin-top:4px}
+body.w-image #pCompany,body.w-image #pTagline,body.w-image #pAddress,body.w-image #pPhone,body.w-image #pHeading{display:none!important}
+body.w-image #lower{border-radius:0}
+body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!important;height:100%!important;background-size:100% 100%!important}
+@media(max-width:900px){
+ main{display:block!important}
+ main>.preview-panel{position:fixed!important}
+ #wpage3 #wTemplateFields{grid-template-columns:1fr 1fr}
+ #wpage4 #tickerControls{grid-template-columns:1fr 1fr}
+ .wizard-tab{font-size:12px;padding:12px 4px}
+}
+@media(max-width:560px){
+ main{padding:8px 8px 240px!important}
+ .wizard-tabs{gap:5px}
+ .wizard-tab{font-size:10px;padding:10px 3px;min-height:46px}
+ #wpage3 #wTemplateFields,#wpage4 #tickerControls{grid-template-columns:1fr}
+}
 </style></head>
 <body>
 <header><div class="brand">◆ MEDIA SOLUTION<span>CREATIVE BROADCAST TOOLS</span></div><h1>Lower Third Creator</h1></header>
