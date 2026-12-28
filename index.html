@@ -343,7 +343,6 @@ $('exportMp4').onclick = async () => {
   const tickerText = $('tickerText').value || '';
   const badgeText = $('tickerBadgeText').value || '';
   const speed = Number($('speed').value) || 3;
-  const requestedDuration = Math.max(5, Math.min(60, Number(prompt('MP4 வீடியோ நீளம் (விநாடிகள்)?', '15')) || 15));
   const leftOn = $('showTickerStart').checked, rightOn = $('showTickerEnd').checked;
   const tickerFont = Number($('tickerFontSize').value) || 24;
   const tickerWeight = $('tickerWeight').value || '700';
@@ -364,13 +363,13 @@ $('exportMp4').onclick = async () => {
   const textWidth = (txt, font) => { ctx.font = font; return ctx.measureText(txt).width; };
   const tickerMeasureFont = `${tickerWeight} ${tickerFont}px Arial, sans-serif`;
   const fullTickerWidth = textWidth(tickerText, tickerMeasureFont);
-  const gap = 100;
   const leftLimit = leftOn ? Math.max(130,leftBadgeW)+24 : 24;
   const rightLimit = W-(rightOn?Math.max(130,rightBadgeW):12)-10;
-  const travelW = fullTickerWidth + gap;
-  const fullPassSeconds = Math.ceil(((fullTickerWidth + rightLimit-leftLimit) / travelW) * speedSeconds + 1);
-  const duration = Math.min(120, Math.max(requestedDuration, fullPassSeconds));
-  if(duration>requestedDuration) alert(`Ticker முழுமையாக ஓடி முடிவதற்காக Export நேரம் ${duration} விநாடிகளாக நீட்டிக்கப்பட்டுள்ளது.`);
+  const travelW = fullTickerWidth + 100;
+  const pixelsPerSecond = travelW / speedSeconds;
+  // One complete pass only: begin at the right edge and finish after the final
+  // character has completely cleared the left edge. No looping or clipping tail.
+  const duration = Math.max(1, (rightLimit-leftLimit+fullTickerWidth) / pixelsPerSecond + 0.35);
   const drawFit = (txt, x, y, maxW, size, weight, color, align='center') => {
     let fs=size; ctx.font=`${weight} ${fs}px Arial, sans-serif`;
     while(ctx.measureText(txt).width>maxW && fs>12){fs-=1;ctx.font=`${weight} ${fs}px Arial, sans-serif`;}
@@ -423,15 +422,12 @@ $('exportMp4').onclick = async () => {
     ctx.save();ctx.beginPath();ctx.rect(0,lowerH,W,tickerH);ctx.clip();
     const font=`${tickerWeight} ${tickerFont}px Arial, sans-serif`;
     const textW=textWidth(tickerText,font);
-    const travel=(elapsed/speedSeconds)*travelW;
-    // Draw the current phrase and the following phrase only.
-    // Never draw a previous copy: long text may be wider than the whole ticker,
-    // and a previous copy would expose its middle at the very first frame.
-    const x=rightLimit-(travel%travelW);
+    const travel=elapsed*pixelsPerSecond;
+    // Single continuous pass: the full phrase enters from the right and exits
+    // completely to the left. It never wraps or starts a second cycle.
+    const x=rightLimit-travel;
     ctx.font=font;ctx.fillStyle=tickerColor;ctx.textBaseline='middle';ctx.textAlign='left';
     if(x<rightLimit && x+textW>leftLimit) ctx.fillText(tickerText,x,lowerH+tickerH/2);
-    const nextX=x+travelW;
-    if(nextX<rightLimit && nextX+textW>leftLimit) ctx.fillText(tickerText,nextX,lowerH+tickerH/2);
     ctx.restore();
     const drawBadge=(x,w)=>{
       if(!w)return;
