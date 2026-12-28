@@ -68,6 +68,8 @@ main>.preview-panel{position:fixed!important;left:0;right:0;bottom:0;width:100%;
 .wizard-page .actions{display:flex!important}
 .wizard-page.hidden{display:none!important}
 #wpage3 #wTemplateFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-items:end}
+#wpage3 .main-height-control{margin-top:16px;padding:12px 14px;border:1px solid #49699e;border-radius:9px;background:#10234a;max-width:100%}
+#wpage3 .main-height-control input{width:100%;padding:0}
 #wpage3 #wTemplateFields label{margin-top:10px}
 #wpage3 #wTemplateFields input{width:100%}
 #wpage3 #wImageFields{max-width:100%}
@@ -199,6 +201,11 @@ body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!
    <label>Address</label><input id="wAddress" value="Ranipet, Tamil Nadu">
    <label>Cell Number</label><input id="wPhone" value="739 7039 447">
    <label>Logo – Browse</label><input type="file" id="wLogo" accept="image/*">
+  </div>
+  <div class="main-height-control">
+   <label for="wMainHeight">MAIN Height Adjust</label>
+   <input type="range" id="wMainHeight" min="80" max="420" value="230">
+   <span class="small" id="wMainHeightValue">230 px</span>
   </div>
   <div id="wImageFields" class="hidden">
    <label>Browse Image (ஒரே ஒரு Image)</label><input type="file" id="mediaAsset" accept="image/*">
@@ -575,8 +582,20 @@ update();applyBroadcastMode();
   media.style.backgroundColor="transparent";media.style.flex="0 0 180px";media.style.width="180px";media.style.minWidth="180px";
  });
  $w("mediaAsset").addEventListener("change",()=>{document.body.classList.toggle("w-image",wcontent==="image");});
+ $w("wMainHeight").addEventListener("input",()=>{
+  const h=$w("wMainHeight").value;
+  $w("wMainHeightValue").textContent=h+" px";
+  $w("topAreaHeight").value=h;
+  $w("topAreaHeight").dispatchEvent(new Event("input",{bubbles:true}));
+  if(wcontent==="image"){
+   $w("mediaHeight").value=h;
+   $w("mediaHeight").dispatchEvent(new Event("input",{bubbles:true}));
+  }
+ });
  $w("wImageHeight").addEventListener("input",()=>{
   $w("wImageHeightValue").textContent=$w("wImageHeight").value+" px";
+  $w("wMainHeight").value=$w("wImageHeight").value;
+  $w("wMainHeightValue").textContent=$w("wImageHeight").value+" px";
   $w("mediaHeight").value=$w("wImageHeight").value;
   $w("mediaWidth").value=1920;
   $w("topAreaHeight").value=$w("wImageHeight").value;
