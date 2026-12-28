@@ -44,6 +44,13 @@ button{cursor:pointer}.btn{border:0;border-radius:9px;padding:12px 16px;font-wei
 main{padding-bottom:260px}
 @media(max-width:650px){main{padding-bottom:300px}.preview-panel{padding:6px}.preview-panel .actions{gap:5px}.preview-panel .actions .btn{padding:8px;font-size:11px}}
 
+
+/* Four-button guided creator workflow */
+nav.panel{display:none!important} main{grid-template-columns:minmax(320px,520px) minmax(420px,1fr)!important}
+#editorTitle{display:none} #editor>div:not(#wizardUI):not(.actions){display:none!important} #editor>.actions{display:none!important}
+#editor{min-width:0}.wizard-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:16px}.wizard-tab{padding:12px 5px;font-size:12px}.wizard-tab.active{outline:2px solid #ffd34d;background:linear-gradient(#ffdf48,#b87500);color:#171000}.wizard-page{padding:14px;border:1px solid #36558c;border-radius:10px;background:#091630;min-height:230px}.wizard-page h2{color:#ffd34d}.wizard-page .row{margin:12px 0}.wizard-page .row button{min-height:54px}.wizard-page label{margin-top:13px}.wizard-page input[type=file]{padding:12px}.wizard-page input[type=range]{padding:0}.wizard-page #tickerControls{display:block!important}.wizard-page .actions{display:flex!important}.wizard-page.hidden{display:none!important}
+body.w-image #pCompany,body.w-image #pTagline,body.w-image #pAddress,body.w-image #pPhone,body.w-image #pHeading{display:none!important}body.w-image #lower{border-radius:0}body.w-image #media{flex:1 1 100%!important;width:100%!important;min-width:100%!important;height:100%!important;background-size:100% 100%!important}
+@media(max-width:900px){main{display:block!important}main>.panel{margin-bottom:12px}.wizard-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <header><div class="brand">◆ MEDIA SOLUTION<span>CREATIVE BROADCAST TOOLS</span></div><h1>Lower Third Creator</h1></header>
@@ -114,7 +121,44 @@ main{padding-bottom:260px}
 <div id="videoControls" class="hidden"></div>
 <div id="templateControls" class="hidden"><label>Template</label><select id="template"><option>Gold / Purple / Red</option><option>Blue / Gold</option><option>Red Breaking</option><option>Corporate Navy</option></select></div>
 <div id="settingsControls" class="hidden"><p class="small">Canvas: 1920 × 230 px · Transparent checkerboard preview · No music.</p><button class="btn" id="save">Save Project Settings</button><button class="btn" id="load">Load Saved Settings</button></div>
-<div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
+<div id="wizardUI">
+ <div class="wizard-tabs">
+  <button class="btn wizard-tab active" data-wstep="1">BUTTON 1 · TYPE</button>
+  <button class="btn wizard-tab" data-wstep="2">BUTTON 2 · CONTENT</button>
+  <button class="btn wizard-tab" data-wstep="3">BUTTON 3 · DETAILS</button>
+  <button class="btn wizard-tab" data-wstep="4">BUTTON 4 · TICKER</button>
+ </div>
+ <div class="wizard-page" id="wpage1">
+  <h2>Button 1 – Broadcast Type</h2>
+  <div class="row"><button class="btn" id="wScrolling">SCROLLING</button><button class="btn" id="wFlash">FLASH NEWS</button></div>
+  <p class="small">முதலில் தேவையான Broadcast Type-ஐ தேர்வு செய்யவும்.</p>
+ </div>
+ <div class="wizard-page hidden" id="wpage2">
+  <h2>Button 2 – Select Content</h2>
+  <div class="row"><button class="btn" id="wTemplate">TEMPLATE</button><button class="btn" id="wImage">IMAGE</button></div>
+  <p class="small">Template தேர்வு செய்தால் விவரங்கள் மற்றும் Logo. Image தேர்வு செய்தால் ஒரே Image மட்டும்.</p>
+ </div>
+ <div class="wizard-page hidden" id="wpage3">
+  <h2>Button 3 – Content Details</h2>
+  <div id="wTemplateFields">
+   <label>Company Name</label><input id="wCompany" value="JAI SAKTHI BATTERIES">
+   <label>Tagline / Description</label><input id="wTagline" value="Inverter | UPS | Solar Battery">
+   <label>Address</label><input id="wAddress" value="Ranipet, Tamil Nadu">
+   <label>Cell Number</label><input id="wPhone" value="739 7039 447">
+   <label>Logo – Browse</label><input type="file" id="wLogo" accept="image/*">
+  </div>
+  <div id="wImageFields" class="hidden">
+   <label>Browse Image (ஒரே ஒரு Image)</label><input type="file" id="mediaAsset" accept="image/*">
+   <label>Image Height Adjust</label><input type="range" id="wImageHeight" min="80" max="420" value="230"><span class="small" id="wImageHeightValue">230 px</span>
+  </div>
+ </div>
+ <div class="wizard-page hidden" id="wpage4">
+  <h2>Button 4 – Ticker Settings</h2>
+  <div id="wTickerHost"></div>
+ </div>
+ <div class="actions"><button class="btn" id="wPrev">← Back</button><button class="btn gold" id="wNext">Next →</button></div>
+ <p class="small" id="wStatus">Button 1-ல் Scrolling அல்லது Flash News தேர்வு செய்யவும்.</p>
+</div><div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
 </section>
 <section class="panel preview-panel">
 <p class="drag-help">✥ TEXT POSITION: Preview-ல் எந்த text-ஐ வேண்டுமானாலும் click செய்து drag பண்ணி இடம் மாற்றலாம்.</p>
@@ -402,4 +446,66 @@ function syncModeSections(){
 const originalApplyBroadcastMode=applyBroadcastMode;
 applyBroadcastMode=function(){originalApplyBroadcastMode();syncModeSections();};
 update();applyBroadcastMode();
+
+// Four-step wizard UI: Button 1 Type -> Button 2 Template/Image -> Button 3 Details -> Button 4 Ticker.
+(function(){
+ const $w=id=>document.getElementById(id);
+ let wstep=1, wtype="scrolling", wcontent="template";
+ const pages=[1,2,3,4].map(n=>$w("wpage"+n));
+ const tabs=[...document.querySelectorAll(".wizard-tab")];
+ const ticker=$w("tickerControls"); $w("wTickerHost").appendChild(ticker); ticker.classList.remove("hidden");
+ // Keep the original editor controls available to the existing preview/export engine, but out of sight.
+ $w("lowerControls").style.display="none";$w("mediaControls").style.display="none";
+ function page(n){
+  wstep=n;pages.forEach((p,i)=>p.classList.toggle("hidden",i!==n-1));
+  tabs.forEach((b,i)=>b.classList.toggle("active",i===n-1));
+  $w("wPrev").style.display=n===1?"none":"inline-block";
+  $w("wNext").textContent=n===4?"DONE":"Next →";
+  if(wtype==="flash"){tabs[1].style.display="none";tabs[2].style.display="none";}
+  else{tabs[1].style.display="";tabs[2].style.display="";}
+  $w("wStatus").textContent=n===1?"Broadcast Type தேர்வு செய்யவும்.":n===2?"Template அல்லது Image தேர்வு செய்யவும்.":n===3?(wcontent==="template"?"Company details மற்றும் Logo சேர்க்கவும்.":"ஒரே Image தேர்வு செய்து Height adjust செய்யவும்."):"Ticker text மற்றும் அதன் settings அமைக்கவும்.";
+ }
+ function mode(type){
+  wtype=type;$w("broadcastMode").value=type;$w("broadcastMode").dispatchEvent(new Event("input",{bubbles:true}));
+  document.body.classList.toggle("w-image",false);
+  if(type==="flash"){page(4);$w("wStatus").textContent="FLASH NEWS – Ticker மட்டும்."; }
+  else page(2);
+ }
+ function content(type){
+  wcontent=type;$w("wTemplateFields").classList.toggle("hidden",type!=="template");
+  $w("wImageFields").classList.toggle("hidden",type!=="image");
+  $w("wTemplate").classList.toggle("gold",type==="template");$w("wImage").classList.toggle("gold",type==="image");
+  document.body.classList.toggle("w-image",type==="image");
+  if(type==="image"){ $w("mediaWidth").value=1920;$w("mediaHeight").value=$w("wImageHeight").value; }
+  page(3);
+ }
+ [["wCompany","company"],["wTagline","tagline"],["wAddress","address"],["wPhone","phone"]].forEach(([a,b])=>{
+  $w(a).addEventListener("input",()=>{$w(b).value=$w(a).value;$w(b).dispatchEvent(new Event("input",{bubbles:true}));});
+ });
+ $w("wLogo").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);const media=$w("media");
+  media.textContent="";media.style.backgroundImage="";media.style.backgroundImage="url("+url+")";
+  media.style.backgroundSize="contain";media.style.backgroundRepeat="no-repeat";media.style.backgroundPosition="center";
+  media.style.backgroundColor="transparent";media.style.flex="0 0 180px";media.style.width="180px";media.style.minWidth="180px";
+ });
+ $w("mediaAsset").addEventListener("change",()=>{document.body.classList.toggle("w-image",wcontent==="image");});
+ $w("wImageHeight").addEventListener("input",()=>{
+  $w("wImageHeightValue").textContent=$w("wImageHeight").value+" px";
+  $w("mediaHeight").value=$w("wImageHeight").value;
+  $w("mediaWidth").value=1920;
+  $w("topAreaHeight").value=$w("wImageHeight").value;
+  $w("topAreaHeight").dispatchEvent(new Event("input",{bubbles:true}));
+  $w("mediaHeight").dispatchEvent(new Event("input",{bubbles:true}));
+ });
+ $w("wScrolling").onclick=()=>mode("scrolling");$w("wFlash").onclick=()=>mode("flash");
+ $w("wTemplate").onclick=()=>content("template");$w("wImage").onclick=()=>content("image");
+ $w("wPrev").onclick=()=>{if(wstep===4)page(wtype==="flash"?1:3);else page(Math.max(1,wstep-1));};
+ $w("wNext").onclick=()=>{if(wstep===1){if(wtype==="scrolling")page(2);else page(4);}else if(wstep===2)page(3);else if(wstep===3)page(4);else page(4);};
+ tabs.forEach((b,i)=>b.onclick=()=>{const n=i+1;if(wtype==="flash"&&n!==1&&n!==4)return;if(n===2&&wtype!=="scrolling")return;if(n===3&&wtype!=="scrolling")return;if(n===3&&wcontent==="image")$w("wImageFields").classList.remove("hidden");page(n);});
+ // Make ticker panel usable in the fourth step; ticker-only mode always lands here.
+ $w("broadcastMode").value="scrolling";
+ page(1);
+})();
+
 </script></body></html>
