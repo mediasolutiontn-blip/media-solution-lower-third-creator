@@ -27,7 +27,8 @@ button{cursor:pointer}.btn{border:0;border-radius:9px;padding:12px 16px;font-wei
 .copy{flex:1;text-align:center;padding:0 1%;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:visible}.company{font-size:clamp(12px,2.6vw,42px);font-weight:1000;color:#ffdb27;text-shadow:2px 3px 2px #000;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}.tagline{font-size:clamp(8px,1.4vw,22px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bottom{height:100%;min-width:17%;max-width:28%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#ffe14b,#c88b00);color:#160f00;font-weight:900;font-size:clamp(9px,1.35vw,22px);padding:0 2%;white-space:normal;overflow:visible;text-align:center;overflow-wrap:anywhere}
 .phone{background:linear-gradient(#ed3030,#940000);color:white;padding:0 2%;min-width:16%;max-width:24%;height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.55vw,25px);font-weight:900;white-space:normal;text-align:center;overflow-wrap:anywhere}.drag-text{cursor:move;user-select:none;touch-action:none;position:relative}.drag-text.selected{outline:2px dashed #55d7ff;outline-offset:3px;z-index:5}.drag-help{font-size:12px;color:#8fe7ff;margin:0 0 4px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:#aebfe6;line-height:1.5}.hidden{display:none}.ticker{height:72px;position:relative;overflow:hidden;display:block;background:#15102a;border-top:2px solid var(--gold);color:#fff;white-space:nowrap;padding:0;font-weight:bold;margin-top:0;contain:layout paint}.ticker span{position:absolute;left:0;top:0;height:100%;display:inline-flex;align-items:center;width:max-content;white-space:nowrap;padding-left:100%;animation:scroll 15s linear infinite;will-change:transform}.ticker-badge{position:absolute;z-index:3;top:50%;transform:translateY(-50%);height:calc(100% - 8px);min-width:116px;padding:0 18px;display:flex;align-items:center;justify-content:center;background:#e00020;color:#fff;font-size:24px;font-weight:900;letter-spacing:1px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);border-radius:5px;box-shadow:0 2px 8px #0008}.ticker-badge-left{left:5px}.ticker-badge-right{right:5px}@keyframes scroll{to{transform:translateX(-100%)}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.size-number{width:100%;max-width:110px;margin-top:5px}.paste-btn{padding:3px 9px;margin-left:8px;border:1px solid #65baff;border-radius:5px;background:#123b70;color:#fff;font-size:12px;cursor:pointer}.paste-btn:hover{background:#1760a8}
+.small{font-size:12px;color:#aebfe6;line-height:1.5}.hidden{display:none}.ticker{height:72px;position:relative;overflow:hidden;display:block;background:#15102a;border-top:2px solid var(--gold);color:#fff;white-space:nowrap;padding:0;font-weight:bold;margin-top:0;contain:layout paint}.ticker span{position:absolute;left:0;top:0;height:100%;display:inline-flex;align-items:center;width:max-content;white-space:nowrap;padding-left:100%;animation:scroll 15s linear infinite;will-change:transform}.ticker-badge{position:absolute;z-index:3;top:50%;transform:translateY(-50%);height:calc(100% - 8px);min-width:116px;padding:0 18px;display:flex;align-items:center;justify-content:center;background:#e00020;color:#fff;font-size:24px;font-weight:900;letter-spacing:1px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);border-radius:5px;box-shadow:0 2px 8px #0008}.ticker-badge-left{left:5px}.ticker-badge-right{right:5px}@keyframes scroll{to{transform:translateX(-100%)}}
 @media(max-width:1050px){main{grid-template-columns:180px 1fr}.preview-panel{grid-column:1/-1}}@media(max-width:650px){main{display:block}main>.panel{margin-bottom:12px}.steps{padding:10px}.step{min-width:105px}}
 /* Full-width lower-third preview dock pinned to the bottom edge of the app window */
 .preview-panel{
@@ -62,26 +63,27 @@ main{padding-bottom:260px}
 <p class="small">Flash News: Ticker மட்டும். Scrolling: Lower Third + Ticker.</p>
 </div>
 <div id="lowerControls">
-<label>Company Name</label><input id="company" value="JAI SAKTHI BATTERIES">
-<label>Tagline / Description</label><input id="tagline" value="Inverter | UPS | Solar Battery">
-<label>Address</label><input id="address" value="Ranipet, Tamil Nadu">
-<label>Phone Number</label><input id="phone" value="739 7039 447">
+<label>Company Name <button type="button" class="paste-btn" data-paste="company">Paste</button></label><input id="company" value="JAI SAKTHI BATTERIES">
+<label>Tagline / Description <button type="button" class="paste-btn" data-paste="tagline">Paste</button></label><input id="tagline" value="Inverter | UPS | Solar Battery">
+<label>Address <button type="button" class="paste-btn" data-paste="address">Paste</button></label><input id="address" value="Ranipet, Tamil Nadu">
+<label>Phone Number <button type="button" class="paste-btn" data-paste="phone">Paste</button></label><input id="phone" value="739 7039 447">
 <div class="row"><div><label>Company Name Colour</label><input type="color" id="textColor" value="#ffdb27"></div><div><label>Panel Colour</label><input type="color" id="panelColor" value="#4b087a"></div></div>
-<div class="row"><div><label>Company Name Font Size</label><input type="range" id="fontSize" min="12" max="100" value="42"></div><div><label>Text Align</label><select id="align"><option>center</option><option>left</option><option>right</option></select></div></div>
+<div class="row"><div><label>Company Name Font Size</label><input type="range" id="fontSize" min="12" max="100" value="42"><input type="number" id="fontSizeNum" min="12" max="100" value="42" class="size-number"></div><div><label>Text Align</label><select id="align"><option>center</option><option>left</option><option>right</option></select></div></div>
 <div class="row"><div><label>Company Name Font Weight</label><select id="companyWeight"><option value="400">Regular</option><option value="700">Bold</option><option value="900" selected>Extra Bold</option></select></div><div><label>Company Name Style</label><select id="companyStyle"><option value="normal">Normal</option><option value="italic">Italic</option></select></div></div>
 <div class="row"><div><label>Text Position X</label><input type="range" id="textX" min="-500" max="500" value="0"><div class="small">Left ↔ Right</div></div><div><label>Text Position Y</label><input type="range" id="textY" min="-60" max="60" value="0"><div class="small">Up ↕ Down</div></div></div>
 <div style="margin-top:14px;padding:10px;border:1px solid #3d5c91;border-radius:9px;background:#09132d">
 <strong style="color:#ffd34d">TAGLINE / DESCRIPTION – தனி Controls</strong>
-<label>Tagline Font Size</label><input type="range" id="tagFontSize" min="8" max="40" value="18">
+<label>Tagline Font Size</label><input type="range" id="tagFontSize" min="8" max="100" value="18"><input type="number" id="tagFontSizeNum" min="8" max="100" value="18" class="size-number">
 <div class="row"><div><label>Tagline Colour</label><input type="color" id="tagColor" value="#ffffff"></div><div><label>Tagline Font</label><select id="tagWeight"><option value="700">Bold</option><option value="400">Regular</option><option value="900">Extra Bold</option></select></div></div>
 <div class="row"><div><label>Tagline Position X</label><input type="range" id="tagX" min="-500" max="500" value="0"></div><div><label>Tagline Position Y</label><input type="range" id="tagY" min="-60" max="60" value="0"></div></div>
 <label>Tagline Alignment</label><select id="tagAlign"><option>center</option><option>left</option><option>right</option></select>
 </div>
 <div class="row"><div><label>Address Position X</label><input type="range" id="addressX" min="-300" max="300" value="0"></div><div><label>Phone Position X</label><input type="range" id="phoneX" min="-300" max="300" value="0"></div></div>
+<div class="row"><div><label>Address Font Size (px)</label><input type="number" id="addressFontSize" min="8" max="60" value="22"></div><div><label>Phone Font Size (px)</label><input type="number" id="phoneFontSize" min="8" max="60" value="25"></div></div>
 <div class="row"><div><label>Stroke / Outline</label><select id="stroke"><option value="2">On</option><option value="0">Off</option></select></div><div><label>Shadow</label><select id="shadow"><option>On</option><option>Off</option></select></div></div>
 </div>
 <div id="tickerControls" class="hidden">
-<label>Ticker Text</label><textarea id="tickerText">MEDIA SOLUTION | LIVE STREAMING | VIDEO EDITING | DIGITAL SERVICES</textarea>
+<label>Ticker Text <button type="button" class="paste-btn" data-paste="tickerText">Paste</button></label><textarea id="tickerText">MEDIA SOLUTION | LIVE STREAMING | VIDEO EDITING | DIGITAL SERVICES</textarea>
 <div class="row"><div><label>Ticker Text Colour</label><input type="color" id="tickerColor" value="#ffffff"></div><div><label>Ticker Background</label><input type="color" id="tickerBg" value="#17102b"></div></div>
 <div class="row"><div><label>Start / End Box Text</label><input id="tickerBadgeText" value="தேவை"></div><div><label>Box Colour</label><input type="color" id="tickerBadgeBg" value="#e00020"></div></div>
 <div><label>Start / End Box Font Colour</label><input type="color" id="tickerBadgeColor" value="#ffffff"></div>
@@ -91,7 +93,7 @@ main{padding-bottom:260px}
 <div class="row"><div><label>Speed (1–5)</label><input type="range" id="speed" min="1" max="5" value="3"></div><div><label>Height</label><input type="range" id="tickerHeight" min="24" max="180" value="72"></div></div>
 <label>Direction</label><select id="direction"><option>Left</option><option>Right</option></select>
 </div>
-<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*,video/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select></div>
+<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*,video/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select><div class="row"><div><label>Image Width (px)</label><input type="number" id="mediaWidth" min="60" max="700" value="270"></div><div><label>Image Height (px)</label><input type="number" id="mediaHeight" min="40" max="230" value="210"></div></div><p class="small">Image size-ஐ இங்கே Number மூலம் மாற்றலாம்.</p></div>
 <div id="templateControls" class="hidden"><label>Template</label><select id="template"><option>Gold / Purple / Red</option><option>Blue / Gold</option><option>Red Breaking</option><option>Corporate Navy</option></select></div>
 <div id="settingsControls" class="hidden"><p class="small">Canvas: 1920 × 230 px · Transparent checkerboard preview · No music.</p><button class="btn" id="save">Save Project Settings</button><button class="btn" id="load">Load Saved Settings</button></div>
 <div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
@@ -121,7 +123,7 @@ function applyBroadcastMode(){
 }
 $('broadcastMode').addEventListener('change',applyBroadcastMode);
 
-function update(){ $('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
+function update(){ $('pCompany').textContent=$('company').value;$('pTagline').textContent=$('tagline').value;$('pAddress').textContent='◆ '+$('address').value;$('pPhone').textContent='☎ '+$('phone').value;$('pAddress').style.fontSize=($('addressFontSize').value||22)+'px';$('pPhone').style.fontSize=($('phoneFontSize').value||25)+'px';$('pCompany').style.color=$('textColor').value;$('pCompany').style.fontWeight=$('companyWeight').value;$('pCompany').style.fontStyle=$('companyStyle').value;const nameLen=Math.max(1,$('company').value.trim().length);
 const baseVw=Number($('fontSize').value)/16;
 const fitVw=Math.min(baseVw, Math.max(0.9, 54/nameLen));
 $('pCompany').style.fontSize=`clamp(10px,${fitVw}vw,64px)`;$('lower').style.background=`linear-gradient(110deg,#24004e,${$('panelColor').value},#1b0039)`;$('pCompany').style.textAlign=$('align').value;
@@ -132,6 +134,32 @@ $('pTagline').style.textAlign=$('tagAlign').value;
 if(!layerPositions.pTagline){$('pTagline').style.transform=`translate(${$('tagX').value}px,${$('tagY').value}px)`;}
 $('pCompany').style.webkitTextStroke=$('stroke').value+'px #21102d';$('pCompany').style.textShadow=$('shadow').value==='On'?'2px 3px 2px #000':'none';$('pTicker').textContent=$('tickerText').value;$('pTickerBadgeLeft').textContent=$('tickerBadgeText').value;$('pTickerBadgeRight').textContent=$('tickerBadgeText').value;$('pTickerBadgeLeft').style.background=$('tickerBadgeBg').value;$('pTickerBadgeRight').style.background=$('tickerBadgeBg').value;$('pTickerBadgeLeft').style.color=$('tickerBadgeColor').value;$('pTickerBadgeRight').style.color=$('tickerBadgeColor').value;$('pTickerBadgeLeft').style.display=$('showTickerStart').checked?'flex':'none';$('pTickerBadgeRight').style.display=$('showTickerEnd').checked?'flex':'none';$('pTicker').style.color=$('tickerColor').value;$('pTicker').style.fontSize=$('tickerFontSize').value+'px';$('pTicker').style.fontWeight=$('tickerWeight').value;$('pTicker').style.fontStyle=$('tickerStyle').value;$('ticker').style.background=$('tickerBg').value;$('ticker').style.height=$('broadcastMode').value==='flash'?'55px':$('tickerHeight').value+'px';$('ticker').style.animationDuration='';$('pTicker').style.animation=`scroll ${36-($('speed').value*5)}s linear infinite`;$('pTicker').style.animationDirection=$('direction').value==='Right'?'reverse':'normal'}
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',update));
+// Numeric size fields mirror their sliders for precise manual entry.
+[['fontSize','fontSizeNum'],['tagFontSize','tagFontSizeNum'],['tickerFontSize','tickerFontSizeNum']].forEach(([rangeId,numId])=>{
+ const range=$(rangeId), num=$(numId);
+ range.addEventListener('input',()=>{num.value=range.value;});
+ num.addEventListener('input',()=>{const v=Math.max(Number(num.min),Math.min(Number(num.max),Number(num.value)||Number(num.min)));range.value=v;update();});
+});
+function updateMediaDimensions(){
+ const w=Math.max(60,Math.min(700,Number($('mediaWidth').value)||270));
+ const h=Math.max(40,Math.min(230,Number($('mediaHeight').value)||210));
+ $('media').style.flex=`0 0 ${w}px`;
+ $('media').style.width=w+'px';
+ $('media').style.minWidth=w+'px';
+ $('media').style.height=h+'px';
+ $('media').style.alignSelf='center';
+}
+['mediaWidth','mediaHeight'].forEach(id=>$(id).addEventListener('input',updateMediaDimensions));
+updateMediaDimensions();
+document.querySelectorAll('[data-paste]').forEach(btn=>btn.addEventListener('click',async()=>{
+ const target=$(btn.dataset.paste);
+ try{
+  const value=await navigator.clipboard.readText();
+  if(value){target.value=value;target.dispatchEvent(new Event('input',{bubbles:true}));target.focus();}
+  else alert('Clipboard-ல் Text இல்லை.');
+ }catch(e){alert('Paste permission கிடைக்கவில்லை. அந்த Text box-ல் click செய்து Ctrl + V அழுத்தவும்.');target.focus();}
+}));
+
 ['tagX','tagY'].forEach(id=>$(id).addEventListener('input',()=>{delete layerPositions.pTagline;update()}));
 let current=0;const steps=[...document.querySelectorAll('.step')];function go(n){current=Math.max(0,Math.min(5,n));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});$('editorTitle').textContent=['Select Option','Select Template','Select Theme','Editing','Live Preview','Download'][current];}
 steps.forEach((s,i)=>s.onclick=()=>go(i));$('next').onclick=()=>go(current+1);$('back').onclick=()=>go(current-1);
