@@ -63,12 +63,11 @@ main{padding-bottom:260px}
 <select id="broadcastMode"><option value="flash">1. FLASH NEWS</option><option value="scrolling" selected>2. SCROLLING</option></select>
 <p class="small">Flash News: Ticker மட்டும். Scrolling: Lower Third + Ticker.</p>
 </div>
-<div class="section-switch" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px">
-<button type="button" class="btn" data-edit-section="text">1. TEXT</button>
-<button type="button" class="btn" data-edit-section="image">2. IMAGE</button>
-<button type="button" class="btn" data-edit-section="video">3. VIDEO</button>
+<div class="section-switch" id="scrollingSections" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px">
+<button type="button" class="btn" data-edit-section="template">1. TEMPLATE – TEXT</button>
+<button type="button" class="btn" data-edit-section="media">2. IMAGE / VIDEO</button>
 </div>
-<div class="section-note small" id="sectionNote">TEXT – Heading மற்றும் மற்ற எழுத்துக்களை இங்கே அமைக்கலாம்.</div>
+<div class="section-note small" id="sectionNote">TEMPLATE – Heading மற்றும் தேவையான எல்லா எழுத்துக்களையும் உள்ளிடலாம்.</div>
 <div id="lowerControls">
 <label>Heading Text <button type="button" class="paste-btn" data-paste="headingText">Paste</button></label><input id="headingText" value="BREAKING NEWS">
 <div class="row"><div><label>Heading Font Size (px)</label><input type="number" id="headingSize" min="8" max="100" value="34"></div><div><label>Heading Colour</label><input type="color" id="headingColor" value="#ffffff"></div></div>
@@ -103,14 +102,16 @@ main{padding-bottom:260px}
 <div class="row"><div><label>Speed (1–5)</label><input type="range" id="speed" min="1" max="5" value="3"></div><div><label>Height</label><input type="range" id="tickerHeight" min="24" max="180" value="72"></div></div>
 <label>Direction</label><select id="direction"><option>Left</option><option>Right</option></select>
 </div>
-<div id="mediaControls" class="hidden"><label>Upload Logo / Image</label><input type="file" id="asset" accept="image/*"><p class="small">Uploaded media is previewed locally in this browser.</p><label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select><div class="row"><div><label>Image Width (px)</label><input type="number" id="mediaWidth" min="60" max="700" value="270"></div><div><label>Image Height (px)</label><input type="number" id="mediaHeight" min="40" max="420" value="210"></div></div><p class="small">Image size-ஐ இங்கே Number மூலம் மாற்றலாம்.</p></div>
-<div id="videoControls" class="hidden">
-<label>Upload Video</label><input type="file" id="videoAsset" accept="video/*">
-<p class="small">Video preview is local to this browser. MP4 export compatibility depends on the browser.</p>
-<div class="row"><div><label>Video Width (px)</label><input type="number" id="videoWidth" min="60" max="1200" value="480"></div><div><label>Video Height (px)</label><input type="number" id="videoHeight" min="40" max="420" value="180"></div></div>
-<div class="row"><div><label>Video Position X</label><input type="range" id="videoX" min="-900" max="900" value="0"></div><div><label>Video Position Y</label><input type="range" id="videoY" min="-200" max="200" value="0"></div></div>
-<label><input type="checkbox" id="videoVisible" checked> Show Video in Preview</label>
+<div id="mediaControls" class="hidden">
+<label>ஒரே ஒரு Image அல்லது Video Upload செய்யவும்</label>
+<input type="file" id="mediaAsset" accept="image/*,video/*">
+<p class="small">Image அல்லது Video – இரண்டில் ஒன்றை மட்டும் தேர்வு செய்யவும்.</p>
+<label>Media Position</label><select id="position"><option>Left</option><option>Right</option></select>
+<div class="row"><div><label>Media Width (px)</label><input type="number" id="mediaWidth" min="60" max="1200" value="480"></div><div><label>Media Height (px)</label><input type="number" id="mediaHeight" min="40" max="420" value="210"></div></div>
+<div class="row"><div><label>Media Position X</label><input type="range" id="videoX" min="-900" max="900" value="0"></div><div><label>Media Position Y</label><input type="range" id="videoY" min="-200" max="200" value="0"></div></div>
+<label><input type="checkbox" id="videoVisible" checked> Show Image / Video in Preview</label>
 </div>
+<div id="videoControls" class="hidden"></div>
 <div id="templateControls" class="hidden"><label>Template</label><select id="template"><option>Gold / Purple / Red</option><option>Blue / Gold</option><option>Red Breaking</option><option>Corporate Navy</option></select></div>
 <div id="settingsControls" class="hidden"><p class="small">Canvas: 1920 × 230 px · Transparent checkerboard preview · No music.</p><button class="btn" id="save">Save Project Settings</button><button class="btn" id="load">Load Saved Settings</button></div>
 <div class="actions"><button class="btn" id="back">← Back</button><button class="btn" id="next">Next →</button></div>
@@ -174,32 +175,35 @@ function updateMediaDimensions(){
 ['mediaWidth','mediaHeight'].forEach(id=>$(id).addEventListener('input',updateMediaDimensions));
 updateMediaDimensions();
 function showEditSection(section){
- const text=section==='text', image=section==='image', video=section==='video';
- $('lowerControls').classList.toggle('hidden',!text);
- $('tickerControls').classList.toggle('hidden',!text);
- $('mediaControls').classList.toggle('hidden',!image);
- $('videoControls').classList.toggle('hidden',!video);
- $('sectionNote').textContent=text?'TEXT – Heading, company name, tagline, address, phone மற்றும் ticker text controls.':image?'IMAGE – தனியாக image upload செய்து width / height மாற்றலாம்.':'VIDEO – Video upload செய்து width / height / position மாற்றலாம்.';
+ const template=section==='template', media=section==='media';
+ $('lowerControls').classList.toggle('hidden',!template);
+ $('tickerControls').classList.toggle('hidden',!template);
+ $('mediaControls').classList.toggle('hidden',!media);
+ $('sectionNote').textContent=template?'TEMPLATE – Heading, company name, tagline, address, phone மற்றும் ticker text அனைத்தையும் உள்ளிடலாம்.':'IMAGE / VIDEO – ஒரே input-ல் Image அல்லது Video ஒன்றை மட்டும் upload செய்யலாம்.';
  document.querySelectorAll('[data-edit-section]').forEach(b=>b.classList.toggle('gold',b.dataset.editSection===section));
 }
 document.querySelectorAll('[data-edit-section]').forEach(b=>b.addEventListener('click',()=>showEditSection(b.dataset.editSection)));
-showEditSection('text');
-
-$('videoAsset').addEventListener('change',e=>{
- const f=e.target.files?.[0]; if(!f)return;
- const url=URL.createObjectURL(f); $('media').style.backgroundImage=''; $('media').textContent='LOGO'; $('pVideo').src=url; $('pVideo').style.display='block'; $('pVideo').load(); $('pVideo').play().catch(()=>{});
- $('pVideo').onloadedmetadata=()=>updateVideoDimensions();
- updateVideoDimensions();
-});
 function updateVideoDimensions(){
- const w=Math.max(60,Math.min(1200,Number($('videoWidth').value)||480));
- const h=Math.max(40,Math.min(420,Number($('videoHeight').value)||180));
+ const w=Math.max(60,Math.min(1200,Number($('mediaWidth').value)||480));
+ const h=Math.max(40,Math.min(420,Number($('mediaHeight').value)||180));
  $('pVideo').style.width=w+'px';$('pVideo').style.height=h+'px';
  $('pVideo').style.left=`calc(50% - ${w/2}px + ${Number($('videoX').value)||0}px)`;
  $('pVideo').style.top=`calc(50% - ${h/2}px + ${Number($('videoY').value)||0}px)`;
  $('pVideo').style.display=$('videoVisible').checked?'block':'none';
 }
-['videoWidth','videoHeight','videoX','videoY','videoVisible'].forEach(id=>$(id).addEventListener('input',updateVideoDimensions));
+['mediaWidth','mediaHeight','videoX','videoY','videoVisible'].forEach(id=>$(id).addEventListener('input',updateVideoDimensions));
+$('mediaAsset').addEventListener('change',e=>{
+ const f=e.target.files?.[0];if(!f)return;const url=URL.createObjectURL(f);
+ $('media').style.backgroundImage='';$('media').textContent='';
+ if(f.type.startsWith('video/')){
+  $('pVideo').src=url;$('pVideo').style.display='block';$('pVideo').load();$('pVideo').play().catch(()=>{});
+  $('pVideo').onloadedmetadata=updateVideoDimensions;updateVideoDimensions();
+ }else if(f.type.startsWith('image/')){
+  $('pVideo').pause();$('pVideo').removeAttribute('src');$('pVideo').load();$('pVideo').style.display='none';
+  $('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='100% 100%';$('media').style.backgroundPosition='center';
+  updateMediaDimensions();
+ }
+});
 
 document.querySelectorAll('[data-paste]').forEach(btn=>btn.addEventListener('click',async()=>{
  const target=$(btn.dataset.paste);
@@ -214,16 +218,16 @@ document.querySelectorAll('[data-paste]').forEach(btn=>btn.addEventListener('cli
 let current=0;const steps=[...document.querySelectorAll('.step')];function go(n){current=Math.max(0,Math.min(5,n));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});$('editorTitle').textContent=['Select Option','Select Template','Select Theme','Editing','Live Preview','Download'][current];}
 steps.forEach((s,i)=>s.onclick=()=>go(i));$('next').onclick=()=>go(current+1);$('back').onclick=()=>go(current-1);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
- let t=b.dataset.tab;
+ const t=b.dataset.tab;
  ['lowerControls','tickerControls','mediaControls','videoControls','templateControls','settingsControls'].forEach(id=>$(id).classList.add('hidden'));
- if(t==='lower'||t==='ticker'){showEditSection('text');if(t==='ticker')$('tickerControls').classList.remove('hidden');}
- else if(t==='media')showEditSection('image');
+ if(t==='lower'||t==='ticker'){showEditSection('template');if(t==='ticker')$('tickerControls').classList.remove('hidden');}
+ else if(t==='media')showEditSection('media');
  else if(t==='templates')$('templateControls').classList.remove('hidden');
  else if(t==='settings')$('settingsControls').classList.remove('hidden');
  $('editorTitle').textContent=b.textContent.trim()+' Editing';
 });
 $('template').onchange=e=>{let v=e.target.value;$('panelColor').value=v==='Blue / Gold'?'#073c85':v==='Red Breaking'?'#9d0719':v==='Corporate Navy'?'#102b55':'#4b087a';update()};
-$('asset').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){$('pVideo').style.display='none';$('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='cover';$('media').textContent=''}};
+// Image/video upload is handled by the single mediaAsset input above.
 $('position').onchange=e=>$('lower').style.flexDirection=e.target.value==='Right'?'row-reverse':'row';
 $('fullscreen').onclick=()=>{let el=$('preview').parentElement.parentElement;el.requestFullscreen?.()};
 $('preview').onclick=update;
@@ -381,5 +385,13 @@ document.querySelectorAll('.drag-text').forEach(el => {
 document.addEventListener('keydown', ev => {
   if(ev.key==='Escape') document.querySelectorAll('.drag-text').forEach(x=>x.classList.remove('selected'));
 });
+function syncModeSections(){
+ const flash=$('broadcastMode').value==='flash';
+ $('scrollingSections').classList.toggle('hidden',flash);
+ if(flash){$('lowerControls').classList.add('hidden');$('mediaControls').classList.add('hidden');$('tickerControls').classList.remove('hidden');$('sectionNote').textContent='FLASH NEWS – Ticker மட்டும். Image / Video கிடையாது.';}
+ else{showEditSection('template');}
+}
+const originalApplyBroadcastMode=applyBroadcastMode;
+applyBroadcastMode=function(){originalApplyBroadcastMode();syncModeSections();};
 update();applyBroadcastMode();
 </script></body></html>
