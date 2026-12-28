@@ -359,6 +359,14 @@ $('exportMp4').onclick = async () => {
   const tagColor = $('tagColor').value, tagSize = Number($('tagFontSize').value) || 22;
   const nameSize = Math.min(Number($('fontSize').value) || 42, 64);
   const mediaText = $('media').textContent.trim();
+  const selectedMediaFile = $('mediaAsset')?.files?.[0] || null;
+  const imageMode = document.body.classList.contains('w-image') && selectedMediaFile && selectedMediaFile.type.startsWith('image/');
+  let exportImage = null;
+  if (imageMode) {
+    exportImage = new Image();
+    exportImage.src = URL.createObjectURL(selectedMediaFile);
+    try { await exportImage.decode(); } catch(e) { alert('Image load செய்ய முடியவில்லை. வேறு image தேர்வு செய்யவும்.'); return; }
+  }
   const speedSeconds = 36 - speed * 5;
   const textWidth = (txt, font) => { ctx.font = font; return ctx.measureText(txt).width; };
   const tickerMeasureFont = `${tickerWeight} ${tickerFont}px Arial, sans-serif`;
@@ -398,7 +406,18 @@ $('exportMp4').onclick = async () => {
   function frame(now) {
     const elapsed=(now-startedAt)/1000;
     ctx.clearRect(0,0,W,H);
-    if (!flash) {
+    if (!flash && imageMode && exportImage) {
+      // Image mode: render the selected image into the lower-third canvas,
+      // preserving its aspect ratio and filling the selected image height.
+      const targetH = Math.min(lowerH, Math.max(80, Number($('wImageHeight')?.value) || lowerH));
+      const scale = Math.max(W / exportImage.naturalWidth, targetH / exportImage.naturalHeight);
+      const drawW = exportImage.naturalWidth * scale;
+      const drawH = exportImage.naturalHeight * scale;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W, lowerH); ctx.clip();
+      ctx.drawImage(exportImage, (W-drawW)/2, (lowerH-drawH)/2, drawW, drawH);
+      ctx.restore();
+    } else if (!flash) {
       const grad=ctx.createLinearGradient(0,0,W,0);
       grad.addColorStop(0,'#24004e');grad.addColorStop(.62,panelColor);grad.addColorStop(1,'#1b0039');
       ctx.fillStyle=grad;ctx.fillRect(0,0,W,lowerH);
