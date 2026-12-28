@@ -152,7 +152,7 @@ if(!layerPositions.pTagline){$('pTagline').style.transform=`translate(${$('tagX'
 $('pCompany').style.webkitTextStroke=$('stroke').value+'px #21102d';$('pCompany').style.textShadow=$('shadow').value==='On'?'2px 3px 2px #000':'none';$('pTicker').textContent=$('tickerText').value;$('pTickerBadgeLeft').textContent=$('tickerBadgeText').value;$('pTickerBadgeRight').textContent=$('tickerBadgeText').value;$('pTickerBadgeLeft').style.background=$('tickerBadgeBg').value;$('pTickerBadgeRight').style.background=$('tickerBadgeBg').value;$('pTickerBadgeLeft').style.color=$('tickerBadgeColor').value;$('pTickerBadgeRight').style.color=$('tickerBadgeColor').value;$('pTickerBadgeLeft').style.display=$('showTickerStart').checked?'flex':'none';$('pTickerBadgeRight').style.display=$('showTickerEnd').checked?'flex':'none';$('pTicker').style.color=$('tickerColor').value;$('pTicker').style.fontSize=$('tickerFontSize').value+'px';$('pTicker').style.fontWeight=$('tickerWeight').value;$('pTicker').style.fontStyle=$('tickerStyle').value;$('ticker').style.background=$('tickerBg').value;$('ticker').style.height=$('broadcastMode').value==='flash'?'55px':$('tickerHeight').value+'px';$('ticker').style.animationDuration='';$('pTicker').style.animation=`scroll ${36-($('speed').value*5)}s linear infinite`;$('pTicker').style.animationDirection=$('direction').value==='Right'?'reverse':'normal'}
 document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',()=>{update();if($('pVideo'))updateVideoDimensions();}));
 // Numeric size fields mirror their sliders for precise manual entry.
-[['fontSize','fontSizeNum'],['tagFontSize','tagFontSizeNum'],['tickerFontSize','tickerFontSizeNum']].forEach(([rangeId,numId])=>{
+[['fontSize','fontSizeNum'],['tagFontSize','tagFontSizeNum']].forEach(([rangeId,numId])=>{
  const range=$(rangeId), num=$(numId);
  range.addEventListener('input',()=>{num.value=range.value;});
  num.addEventListener('input',()=>{const v=Math.max(Number(num.min),Math.min(Number(num.max),Number(num.value)||Number(num.min)));range.value=v;update();});
@@ -208,7 +208,15 @@ document.querySelectorAll('[data-paste]').forEach(btn=>btn.addEventListener('cli
 ['tagX','tagY'].forEach(id=>$(id).addEventListener('input',()=>{delete layerPositions.pTagline;update()}));
 let current=0;const steps=[...document.querySelectorAll('.step')];function go(n){current=Math.max(0,Math.min(5,n));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});$('editorTitle').textContent=['Select Option','Select Template','Select Theme','Editing','Live Preview','Download'][current];}
 steps.forEach((s,i)=>s.onclick=()=>go(i));$('next').onclick=()=>go(current+1);$('back').onclick=()=>go(current-1);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;['lower','ticker','media','templates','settings'].forEach(x=>$(x+'Controls').classList.toggle('hidden',x!==t));$('editorTitle').textContent=b.textContent.trim()+' Editing'});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ let t=b.dataset.tab;
+ ['lowerControls','tickerControls','mediaControls','videoControls','templateControls','settingsControls'].forEach(id=>$(id).classList.add('hidden'));
+ if(t==='lower'||t==='ticker'){showEditSection('text');if(t==='ticker')$('tickerControls').classList.remove('hidden');}
+ else if(t==='media')showEditSection('image');
+ else if(t==='templates')$('templateControls').classList.remove('hidden');
+ else if(t==='settings')$('settingsControls').classList.remove('hidden');
+ $('editorTitle').textContent=b.textContent.trim()+' Editing';
+});
 $('template').onchange=e=>{let v=e.target.value;$('panelColor').value=v==='Blue / Gold'?'#073c85':v==='Red Breaking'?'#9d0719':v==='Corporate Navy'?'#102b55':'#4b087a';update()};
 $('asset').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){$('pVideo').style.display='none';$('media').style.backgroundImage=`url(${url})`;$('media').style.backgroundSize='cover';$('media').textContent=''}};
 $('position').onchange=e=>$('lower').style.flexDirection=e.target.value==='Right'?'row-reverse':'row';
