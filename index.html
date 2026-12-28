@@ -333,12 +333,15 @@ $('exportMp4').onclick = async () => {
     const availableRight=rightOn?Math.max(130,rightBadgeW):12;
     const travelW=textW+gap;
     const travel=(elapsed/speedSeconds)*travelW;
-    const startX=leftOn?availableLeft+24:24;
-    let x=startX-(travel%(travelW));
-    while(x<W-availableRight-10){
+    const leftLimit=leftOn?availableLeft+24:24;
+    const rightLimit=W-(rightOn?availableRight:12)-10;
+    // Begin with the complete ticker phrase off-canvas on the right.
+    // Move it left continuously so export never begins halfway through the sentence.
+    let x=rightLimit-(travel%travelW);
+    while(x+textW>leftLimit){
       ctx.font=font;ctx.fillStyle=tickerColor;ctx.textBaseline='middle';ctx.textAlign='left';
       ctx.fillText(tickerText,x,lowerH+tickerH/2);
-      x+=travelW;
+      x-=travelW;
     }
     ctx.restore();
     const drawBadge=(x,w)=>{
